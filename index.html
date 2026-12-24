@@ -46,11 +46,11 @@ footer{text-align:center;color:#777;padding:30px;font-size:11px}
 
 <section id="home">
 <div class="balance">
-<small>SALDO DISPONÍVEL · DEMONSTRATIVO</small>
+<small>SALDO DISPONÍVEL</small>
 <h1 id="saldo">R$ 1.000,00</h1>
 <button onclick="alterarSaldo(1)">+ Adicionar</button>
 <button onclick="alterarSaldo(-1)">− Diminuir</button>
-<div class="tag">CONTA DE SIMULAÇÃO</div>
+<div class="tag">Olá Tom</div>
 </div>
 
 <div class="section-title">Acesso rápido</div>
@@ -92,7 +92,7 @@ footer{text-align:center;color:#777;padding:30px;font-size:11px}
 <h3>NEXTA BANK</h3>
 <p class="muted">Conta demonstrativa pessoal</p>
 <p class="muted">Instituição: NEXTA BANK</p>
-<div class="tag">AMBIENTE FICTÍCIO</div>
+<div class="tag">banco</div>
 </div>
 </section>
 
@@ -107,7 +107,7 @@ footer{text-align:center;color:#777;padding:30px;font-size:11px}
 
 <footer>
 NEXTA BANK © 2026<br>
-Ambiente demonstrativo. Sem operações financeiras reais.
+
 </footer>
 </main>
 
@@ -208,7 +208,7 @@ function gerarPix(){
   }
 
   if(valor>saldo){
-    alert('Saldo demonstrativo insuficiente.');
+    alert('Saldo insuficiente.');
     return;
   }
 
@@ -236,7 +236,7 @@ function gerarPix(){
 function copiarCodigo(codigo){
   if(navigator.clipboard){
     navigator.clipboard.writeText(codigo)
-      .then(()=>alert('Código demonstrativo copiado!'))
+      .then(()=>alert('Código copiar cola copiado!'))
       .catch(()=>alert(codigo));
   }else{
     alert(codigo);
