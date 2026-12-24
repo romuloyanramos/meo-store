@@ -6,330 +6,149 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MEO STORE</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b0812;color:#fff;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#321454,#100b1b);padding:20px 15px;border-bottom:1px solid #432568}
-.top{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:900}.logo span{color:#c18aff}
-.subtitle{font-size:12px;color:#bba8d2;margin-top:5px}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:12px 15px;background:#873de0;color:white;font-weight:bold;cursor:pointer}
-.secondary{background:#292037}
-main{max-width:1150px;margin:auto;padding:18px}
-.page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(120deg,#421b70,#171025);padding:27px;border-radius:18px;margin-bottom:20px}
-.hero h1{font-size:28px;margin:0 0 8px}.hero p{color:#d1c0e5;margin:0}
-.searchbox{margin:18px 0}
-input,textarea{width:100%;padding:14px;margin:7px 0 14px;border-radius:9px;border:1px solid #49345f;background:#15101e;color:white;font-size:15px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.filters button{padding:9px 13px;font-size:12px;background:#241a32}
-.filters button.active{background:#873de0}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.product{background:#171222;border:1px solid #302044;border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
-.product img{width:100%;height:165px;object-fit:cover;background:#241a32}
-.product-info{padding:15px;display:flex;flex-direction:column;flex:1}
-.product h3{font-size:16px;margin:0 0 8px}
-.description{font-size:12px;color:#b6a8c7;line-height:1.5;flex:1}
-.price{font-size:20px;font-weight:bold;color:#c79aff;margin:13px 0}
-.product button{width:100%}
-.panel{background:#171222;border:1px solid #302044;border-radius:16px;padding:19px;margin-bottom:16px}
-.panel h2{margin-top:0}
-.empty{color:#a99ab9;text-align:center;padding:25px}
-.item{padding:13px 0;border-bottom:1px solid #302044;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.item:last-child{border:0}
-.item small{color:#a99ab9;display:block;margin-top:5px}
-.item button{padding:8px 10px}
-.total{font-size:21px;font-weight:bold;color:#c79aff;margin:18px 0}
-.notice{font-size:11px;color:#a99ab9;line-height:1.5;margin-top:15px}
-.status{color:#c99cff;font-size:12px}
-footer{text-align:center;color:#776a88;padding:25px;font-size:12px}
-@media(max-width:520px){
- .top{align-items:flex-start}
- nav{width:100%}
- nav button{flex:1;padding:10px 6px;font-size:11px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product img{height:125px}
- .product-info{padding:11px}
- .product h3{font-size:14px}
- .price{font-size:17px}
- .product button{font-size:11px;padding:10px 5px}
- .hero h1{font-size:23px}
-}
+*{box-sizing:border-box}body{margin:0;background:#0b0812;color:white;font-family:Arial}header{padding:18px;background:#211033;border-bottom:1px solid #553078}.top,main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:26px;font-weight:bold}.logo span{color:#c18aff}nav{display:flex;gap:7px;flex-wrap:wrap}button{background:#873de0;color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}.secondary{background:#30243e}main{padding:18px}.page{display:none}.active{display:block}.hero,.panel{background:#1b1328;border:1px solid #38234e;border-radius:15px;padding:20px;margin-bottom:17px}.hero{background:linear-gradient(120deg,#48216f,#171025)}input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #49345f;border-radius:9px;background:#15101e;color:white}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.filters button{background:#30243e}.filters .selected{background:#873de0}.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.product{background:#191322;border:1px solid #38234e;border-radius:13px;overflow:hidden}.product img{width:100%;height:155px;object-fit:cover}.info{padding:13px}.info h3{margin:0 0 8px;font-size:16px}.desc{font-size:12px;color:#bcaeca;min-height:40px}.price,.total{color:#c99aff;font-weight:bold;font-size:20px;margin:12px 0}.product button{width:100%}.item{padding:13px 0;border-bottom:1px solid #38234e;display:flex;justify-content:space-between;align-items:center;gap:10px}.item small{display:block;color:#bcaeca;margin-top:5px}.status{color:#d4aaff;font-weight:bold}.code{background:#0c0912;border:1px dashed #a56be0;padding:13px;border-radius:9px;overflow-wrap:anywhere;margin:12px 0}.notice{font-size:11px;color:#a99ab9;line-height:1.5}.empty{text-align:center;color:#aaa;padding:20px}footer{text-align:center;color:#776a88;padding:25px}
+@media(max-width:520px){nav{width:100%}nav button{flex:1;font-size:11px;padding:10px 5px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:115px}.info{padding:9px}.info h3{font-size:14px}.price{font-size:17px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="top">
-  <div>
-   <div class="logo">MEO <span>STORE</span></div>
-   <div class="subtitle">Tecnologia, acessórios e muito mais</div>
-  </div>
-  <nav>
-   <button onclick="showPage('home')">Início</button>
-   <button class="secondary" onclick="showPage('cart')">Carrinho (<span id="cartCount">0</span>)</button>
-   <button class="secondary" onclick="showPage('orders')">Pedidos</button>
-   <button class="secondary" onclick="location.href='nexta-bank.html'">NEXTA BANK ↗</button>
-  </nav>
- </div>
-</header>
+<header><div class="top">
+<div><div class="logo">MEO <span>STORE</span></div><small>Catálogo online</small></div>
+<nav>
+<button onclick="page('home')">Início</button>
+<button class="secondary" onclick="page('cart')">Carrinho (<span id="count">0</span>)</button>
+<button class="secondary" onclick="page('orders')">Pedidos</button>
+<button class="secondary" onclick="location.href='nexta-bank.html'">NEXTA BANK ↗</button>
+</nav></div></header>
 
 <main>
 <section id="home" class="page active">
- <div class="hero">
-  <h1>Bem-vindo à MEO STORE</h1>
-  <p>Encontre seus produtos favoritos.</p>
- </div>
-
- <div class="searchbox">
-  <input id="search" type="search" placeholder="🔎 Pesquisar produtos..." oninput="renderProducts()">
- </div>
-
- <div class="filters">
-  <button class="active" onclick="setCategory('Todos',this)">Todos</button>
-  <button onclick="setCategory('Games',this)">Games</button>
-  <button onclick="setCategory('Celulares',this)">Celulares</button>
-  <button onclick="setCategory('Informática',this)">Informática</button>
-  <button onclick="setCategory('Acessórios',this)">Acessórios</button>
-  <button onclick="setCategory('Outros',this)">Outros</button>
- </div>
-
- <div class="products" id="products"></div>
+<div class="hero"><h2>Bem-vindo à MEO STORE</h2><p>Encontre seus produtos favoritos.</p></div>
+<input id="search" placeholder="🔎 Pesquisar produtos..." oninput="renderProducts()">
+<div class="filters" id="filters">
+<button class="selected" onclick="category='Todos';filterButtons(this);renderProducts()">Todos</button>
+<button onclick="category='Games';filterButtons(this);renderProducts()">Games</button>
+<button onclick="category='Celulares';filterButtons(this);renderProducts()">Celulares</button>
+<button onclick="category='Informática';filterButtons(this);renderProducts()">Informática</button>
+<button onclick="category='Acessórios';filterButtons(this);renderProducts()">Acessórios</button>
+<button onclick="category='Outros';filterButtons(this);renderProducts()">Outros</button>
+</div>
+<div class="products" id="products"></div>
 </section>
 
 <section id="cart" class="page">
- <div class="panel">
-  <h2>🛒 Meu carrinho</h2>
-  <div id="cartItems"></div>
-  <div class="total" id="cartTotal">Total: R$ 0,00</div>
-  <button class="secondary" onclick="showPage('home')">Continuar comprando</button>
-  <button onclick="showCheckout()">Finalizar pedido</button>
- </div>
+<div class="panel"><h2>🛒 Carrinho</h2><div id="cartItems"></div><div class="total" id="cartTotal">Total: R$ 0,00</div>
+<button class="secondary" onclick="page('home')">Continuar comprando</button>
+<button onclick="checkout()">Finalizar pedido</button></div>
 </section>
 
 <section id="checkout" class="page">
- <div class="panel">
-  <h2>Finalizar pedido</h2>
-  <label>Nome completo</label>
-  <input id="customerName" placeholder="Seu nome">
-  <label>Telefone</label>
-  <input id="customerPhone" placeholder="Seu telefone">
-  <label>Endereço</label>
-  <input id="customerAddress" placeholder="Rua, número e bairro">
-  <label>Cidade</label>
-  <input id="customerCity" placeholder="Sua cidade">
-  <label>Observações</label>
-  <textarea id="customerNote" rows="3" placeholder="Informações adicionais"></textarea>
-  <div id="checkoutTotal" class="total"></div>
-  <button class="secondary" onclick="showPage('cart')">Voltar</button>
-  <button onclick="placeOrder()">Registrar pedido</button>
-  <p class="notice">Os pedidos ficam salvos somente neste navegador. Não há processamento de pagamento.</p>
- </div>
+<div class="panel"><h2>Finalizar pedido</h2>
+<label>Nome</label><input id="name" placeholder="Seu nome">
+<label>Telefone</label><input id="phone" placeholder="Seu telefone">
+<label>Endereço</label><input id="address" placeholder="Rua, número e bairro">
+<label>Cidade</label><input id="city" placeholder="Sua cidade">
+<div class="total" id="checkoutTotal"></div>
+<button class="secondary" onclick="page('cart')">Voltar</button>
+<button onclick="createOrder()">Gerar pedido e Pix de teste</button>
+<p class="notice">O código é exclusivo desta simulação e não é um Pix bancário válido.</p>
+</div>
+</section>
+
+<section id="payment" class="page">
+<div class="panel"><h2>Pagamento Pix</h2>
+<p>Pedido: <strong id="paymentOrder"></strong></p>
+<div class="total" id="paymentTotal"></div>
+<p>Pix Copia e Cola de teste:</p>
+<div class="code" id="pixCode"></div>
+<button onclick="copyPix()">Copiar código</button>
+<button class="secondary" onclick="location.href='nexta-bank.html'">Abrir NEXTA BANK</button>
+<p class="notice">No NEXTA BANK, cole o código para confirmar o pagamento dentro da simulação.</p>
+</div>
 </section>
 
 <section id="orders" class="page">
- <div class="panel">
-  <h2>📦 Meus pedidos</h2>
-  <div id="ordersList"></div>
- </div>
+<div class="panel"><h2>📦 Meus pedidos</h2><div id="ordersList"></div></div>
 </section>
 
-<section id="orderDetail" class="page">
- <div class="panel">
-  <h2>Detalhes do pedido</h2>
-  <div id="orderContent"></div>
-  <button class="secondary" onclick="showPage('orders')">Voltar aos pedidos</button>
- </div>
+<section id="details" class="page">
+<div class="panel"><h2>Detalhes do pedido</h2><div id="detailsContent"></div><button class="secondary" onclick="page('orders')">Voltar</button></div>
 </section>
 </main>
-
-<footer>MEO STORE · Catálogo online</footer>
+<footer>MEO STORE</footer>
 
 <script>
 const products=[
- {id:1,name:"PlayStation 2 completo",price:450,category:"Games",image:"https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=900&q=85",description:"USADO — 2 memory cards, OPL, conversor HDMI, cabo HDMI, cabo da fonte, 3 pen drives, controle, hub USB e adaptador USB tipo C."},
- {id:2,name:"Gamepad X3",price:50,category:"Games",image:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=900&q=85",description:"USADO — controle gamepad com suporte e 4 modos de game."},
- {id:3,name:"REDMI 15C",price:1000,category:"Celulares",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85",description:"USADO — 256 GB, 4 GB RAM + expansão de memória, conexão 4G."},
- {id:4,name:"Fone M90 Pro",price:25,category:"Acessórios",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",description:"USADO — fone Bluetooth com marcas de uso."},
- {id:5,name:"Notebook Multilaser Ultra",price:2349,category:"Informática",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85",description:"256 GB, 8 GB RAM, um slot disponível e SSD NVMe."},
- {id:6,name:"Sapato masculino nº 39",price:60,category:"Outros",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",description:"Sapato masculino, numeração 39."},
- {id:7,name:"Notebook Gamer",price:3499.90,category:"Informática",image:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85",description:"Notebook gamer com visual moderno e alto desempenho."},
- {id:8,name:"Controle sem fio",price:129.90,category:"Games",image:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=900&q=85",description:"Controle sem fio para jogos."},
- {id:9,name:"Headset Gamer",price:159.90,category:"Acessórios",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85",description:"Headset gamer com design moderno."},
- {id:10,name:"Teclado RGB",price:189.90,category:"Informática",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85",description:"Teclado para computador com visual RGB."},
- {id:11,name:"Mouse Gamer",price:89.90,category:"Informática",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85",description:"Mouse gamer com design ergonômico."},
- {id:12,name:"Caixa Bluetooth",price:119.90,category:"Acessórios",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=85",description:"Caixa de som Bluetooth portátil."}
+{id:1,name:"PlayStation 2 completo",price:450,cat:"Games",img:"https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=800&q=80",desc:"USADO — 2 memory cards, OPL, conversor HDMI, cabos, 3 pen drives, controle, hub USB e adaptador."},
+{id:2,name:"Gamepad X3",price:50,cat:"Games",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=800&q=80",desc:"USADO — controle gamepad com suporte e 4 modos."},
+{id:3,name:"REDMI 15C",price:1000,cat:"Celulares",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",desc:"USADO — 256 GB, 4 GB RAM + expansão, 4G."},
+{id:4,name:"Fone M90 Pro",price:25,cat:"Acessórios",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",desc:"USADO — fone Bluetooth com marcas de uso."},
+{id:5,name:"Notebook Multilaser Ultra",price:2349,cat:"Informática",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",desc:"256 GB, 8 GB RAM, slot disponível e SSD NVMe."},
+{id:6,name:"Sapato masculino nº 39",price:60,cat:"Outros",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",desc:"Sapato masculino, numeração 39."},
+{id:7,name:"Notebook Gamer",price:3499.90,cat:"Informática",img:"https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80",desc:"Notebook gamer."},
+{id:8,name:"Controle sem fio",price:129.90,cat:"Games",img:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=800&q=80",desc:"Controle sem fio para jogos."},
+{id:9,name:"Headset Gamer",price:159.90,cat:"Acessórios",img:"https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80",desc:"Headset gamer."},
+{id:10,name:"Teclado RGB",price:189.90,cat:"Informática",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",desc:"Teclado RGB para computador."},
+{id:11,name:"Mouse Gamer",price:89.90,cat:"Informática",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",desc:"Mouse gamer."},
+{id:12,name:"Caixa Bluetooth",price:119.90,cat:"Acessórios",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",desc:"Caixa de som Bluetooth portátil."}
 ];
 
 let category="Todos";
 let cart=JSON.parse(localStorage.getItem("meo_cart")||"[]");
 let orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");
-
-function money(v){
- return Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-}
-function save(){
- localStorage.setItem("meo_cart",JSON.stringify(cart));
- localStorage.setItem("meo_orders",JSON.stringify(orders));
-}
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="cart")renderCart();
- if(id==="orders")renderOrders();
- updateCount();
- window.scrollTo(0,0);
-}
-function setCategory(value,button){
- category=value;
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderProducts();
-}
+let currentOrder=null;
+const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function save(){localStorage.setItem("meo_cart",JSON.stringify(cart));localStorage.setItem("meo_orders",JSON.stringify(orders));}
+function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="cart")renderCart();if(id==="orders")renderOrders();window.scrollTo(0,0);}
+function filterButtons(btn){document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");}
 function renderProducts(){
- const query=document.getElementById("search").value.toLocaleLowerCase("pt-BR");
- const list=products.filter(p=>{
-  return (category==="Todos"||p.category===category)&&
-   (p.name+" "+p.description+" "+p.category).toLocaleLowerCase("pt-BR").includes(query);
- });
- const box=document.getElementById("products");
- if(!list.length){
-  box.innerHTML='<div class="empty">Nenhum produto encontrado.</div>';
-  return;
- }
- box.innerHTML=list.map(p=>`
-  <article class="product">
-   <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
-   <div class="product-info">
-    <h3>${p.name}</h3>
-    <div class="description">${p.description}</div>
-    <div class="price">${money(p.price)}</div>
-    <button onclick="addCart(${p.id})">Adicionar ao carrinho</button>
-   </div>
-  </article>
- `).join("");
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(category==="Todos"||p.cat===category)&&(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q));
+document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">Adicionar ao carrinho</button></div></article>`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
 }
-function addCart(id){
- const product=products.find(p=>p.id===id);
- if(!product)return;
- const found=cart.find(i=>i.id===id);
- if(found)found.quantity++;
- else cart.push({id,quantity:1});
- save();updateCount();
- alert("Produto adicionado ao carrinho!");
-}
-function updateCount(){
- document.getElementById("cartCount").textContent=cart.reduce((sum,i)=>sum+i.quantity,0);
-}
-function cartTotal(){
- return cart.reduce((sum,item)=>{
-  const p=products.find(x=>x.id===item.id);
-  return sum+(p?p.price*item.quantity:0);
- },0);
-}
+function add(id){let x=cart.find(p=>p.id===id);if(x)x.qty++;else cart.push({id,qty:1});save();updateCount();alert("Adicionado ao carrinho!");}
+function updateCount(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0);}
+function total(){return cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);}
 function renderCart(){
- const box=document.getElementById("cartItems");
- if(!cart.length){
-  box.innerHTML='<div class="empty">Seu carrinho está vazio.</div>';
-  document.getElementById("cartTotal").textContent="Total: R$ 0,00";
-  return;
- }
- box.innerHTML=cart.map(item=>{
-  const p=products.find(x=>x.id===item.id);
-  if(!p)return "";
-  return `<div class="item">
-   <div><strong>${p.name}</strong><small>${money(p.price)} cada · Quantidade: ${item.quantity}</small></div>
-   <div>
-    <button class="secondary" onclick="changeQuantity(${p.id},-1)">−</button>
-    <button class="secondary" onclick="changeQuantity(${p.id},1)">+</button>
-    <button onclick="removeCart(${p.id})">×</button>
-   </div>
-  </div>`;
- }).join("");
- document.getElementById("cartTotal").textContent="Total: "+money(cartTotal());
+let el=document.getElementById("cartItems");
+el.innerHTML=cart.length?cart.map(i=>{let p=products.find(x=>x.id===i.id);return `<div class="item"><div><b>${p.name}</b><small>${money(p.price)} × ${i.qty}</small></div><div><button class="secondary" onclick="qty(${i.id},-1)">−</button> <button class="secondary" onclick="qty(${i.id},1)">+</button> <button onclick="removeItem(${i.id})">×</button></div></div>`}).join(""):'<div class="empty">Carrinho vazio.</div>';
+document.getElementById("cartTotal").textContent="Total: "+money(total());
 }
-function changeQuantity(id,change){
- const item=cart.find(i=>i.id===id);
- if(!item)return;
- item.quantity+=change;
- if(item.quantity<=0)cart=cart.filter(i=>i.id!==id);
- save();renderCart();updateCount();
+function qty(id,n){let i=cart.find(x=>x.id===id);if(i)i.qty+=n;if(i&&i.qty<=0)removeItem(id);else{save();renderCart();updateCount();}}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart();updateCount();}
+function checkout(){if(!cart.length){alert("Carrinho vazio.");return;}document.getElementById("checkoutTotal").textContent="Total: "+money(total());page("checkout");}
+function createOrder(){
+let name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),city=document.getElementById("city").value.trim();
+if(!name||!phone||!address||!city){alert("Preencha todos os campos.");return;}
+let id="ME0-"+Date.now();
+let code="NEXTA-TESTE-"+id+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+let order={id,name,phone,address,city,items:cart.map(i=>{let p=products.find(x=>x.id===i.id);return {name:p.name,price:p.price,qty:i.qty};}),total:total(),code,status:"Aguardando pagamento",date:new Date().toLocaleString("pt-BR")};
+orders.unshift(order);cart=[];save();updateCount();currentOrder=order;
+localStorage.setItem("nexta_pending_order",JSON.stringify({id:order.id,code:order.code,total:order.total}));
+showPayment(order);
 }
-function removeCart(id){
- cart=cart.filter(i=>i.id!==id);
- save();renderCart();updateCount();
+function showPayment(o){
+document.getElementById("paymentOrder").textContent=o.id;
+document.getElementById("paymentTotal").textContent=money(o.total);
+document.getElementById("pixCode").textContent=o.code;
+page("payment");
 }
-function showCheckout(){
- if(!cart.length){alert("Seu carrinho está vazio.");return;}
- document.getElementById("checkoutTotal").textContent="Total do pedido: "+money(cartTotal());
- showPage("checkout");
-}
-function placeOrder(){
- if(!cart.length)return;
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const address=document.getElementById("customerAddress").value.trim();
- const city=document.getElementById("customerCity").value.trim();
- if(!name||!phone||!address||!city){
-  alert("Preencha nome, telefone, endereço e cidade.");
-  return;
- }
- const items=cart.map(item=>{
-  const p=products.find(x=>x.id===item.id);
-  return {name:p.name,price:p.price,quantity:item.quantity};
- });
- const order={
-  id:Date.now(),name,phone,address,city,
-  note:document.getElementById("customerNote").value.trim(),
-  items,total:cartTotal(),status:"Pedido registrado",
-  date:new Date().toLocaleString("pt-BR")
- };
- orders.unshift(order);cart=[];save();updateCount();
- ["customerName","customerPhone","customerAddress","customerCity","customerNote"].forEach(id=>document.getElementById(id).value="");
- alert("Pedido registrado no histórico!");
- showPage("orders");
-}
+function copyPix(){let t=document.getElementById("pixCode").textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("Código copiado!")).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
+function fallbackCopy(t){let a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("Código copiado!");}
 function renderOrders(){
- const box=document.getElementById("ordersList");
- if(!orders.length){
-  box.innerHTML='<div class="empty">Você ainda não possui pedidos.</div>';
-  return;
- }
- box.innerHTML=orders.map(o=>`
-  <div class="item">
-   <div><strong>Pedido #${String(o.id).slice(-6)}</strong>
-   <small>${safe(o.date)} · ${money(o.total)}</small>
-   <small class="status">${safe(o.status)}</small></div>
-   <button onclick="openOrder(${o.id})">Detalhes</button>
-  </div>
- `).join("");
+document.getElementById("ordersList").innerHTML=orders.length?orders.map(o=>`<div class="item"><div><b>${o.id}</b><small>${o.date} · ${money(o.total)}</small><small class="status">${o.status}</small></div><button onclick="details('${o.id}')">Detalhes</button></div>`).join(""):'<div class="empty">Nenhum pedido ainda.</div>';
 }
-function openOrder(id){
- const order=orders.find(o=>o.id===id);
- if(!order)return;
- document.getElementById("orderContent").innerHTML=`
-  <p><strong>Pedido #${String(order.id).slice(-6)}</strong></p>
-  <p class="status">${safe(order.status)}</p>
-  <p class="description">Data: ${safe(order.date)}</p>
-  <hr><h3>Produtos</h3>
-  ${order.items.map(i=>`<div class="item"><span>${safe(i.name)} × ${i.quantity}</span><strong>${money(i.price*i.quantity)}</strong></div>`).join("")}
-  <div class="total">Total: ${money(order.total)}</div>
-  <hr><h3>Entrega</h3>
-  <p>${safe(order.name)}</p><p>${safe(order.phone)}</p>
-  <p>${safe(order.address)}, ${safe(order.city)}</p>
-  <p>${safe(order.note||"Sem observações")}</p>
- `;
- showPage("orderDetail");
+function details(id){
+let o=orders.find(x=>x.id===id);if(!o)return;
+document.getElementById("detailsContent").innerHTML=`<p><b>${o.id}</b></p><p class="status">Status: ${o.status}</p><p>Data: ${o.date}</p><h3>Produtos</h3>${o.items.map(i=>`<div class="item">${i.name} × ${i.qty}<b>${money(i.price*i.qty)}</b></div>`).join("")}<div class="total">Total: ${money(o.total)}</div><h3>Entrega</h3><p>${o.name}</p><p>${o.phone}</p><p>${o.address}, ${o.city}</p><div class="code">${o.code}</div>`;
+page("details");
 }
-function safe(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function refreshOrders(){
+orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");
+if(document.getElementById("orders").classList.contains("active"))renderOrders();
 }
-renderProducts();
-renderCart();
-renderOrders();
-updateCount();
+window.addEventListener("storage",refreshOrders);
+window.addEventListener("focus",refreshOrders);
+renderProducts();renderCart();renderOrders();updateCount();
 </script>
 </body>
 </html>
