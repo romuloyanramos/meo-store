@@ -7,135 +7,129 @@
 <title>NEXTA BANK</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d19;color:#fff;font-family:Arial,sans-serif}
-header{padding:24px 18px;background:linear-gradient(130deg,#6428b8,#321064)}
-header h1{margin:0;font-size:25px;letter-spacing:2px}
-header p{margin:6px 0 0;color:#e0d1ff}
+body{margin:0;background:#100b1c;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#21143a;border-bottom:1px solid #49316b}
+header h1{margin:0;color:#c6a4ff;font-size:25px}
+header p{margin:5px 0 0;color:#b9a9cc;font-size:13px}
 main{max-width:650px;margin:auto;padding:18px}
-.card{background:#1d1928;border:1px solid #393044;border-radius:17px;padding:19px;margin-bottom:16px}
-.small{font-size:13px;color:#bcb3ca}
-.balance{font-size:34px;font-weight:bold;margin:12px 0}
-button{border:0;border-radius:10px;padding:13px 15px;background:#8548dc;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#342b43}
-button.danger{background:#a43e54}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;border:1px solid #514562;border-radius:9px;background:#120f19;color:white;font-size:15px}
-label{font-size:13px;color:#d8cce8}
-.hidden{display:none}
-.result{padding:13px;background:#292238;border-radius:10px;margin:8px 0 14px}
-.good{color:#78e6a0}
-.bad{color:#ff8999}
-.transaction{padding:13px 0;border-bottom:1px solid #393044}
+.card{background:#211832;border:1px solid #49345f;border-radius:16px;padding:20px;margin-bottom:16px}
+.balance-label{color:#bcaed0;font-size:14px}
+.balance{font-size:32px;font-weight:bold;margin:10px 0;color:#fff}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#9255e8;color:white;font-size:15px;font-weight:bold;margin-top:10px;cursor:pointer}
+button.secondary{background:#392750}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select{width:100%;padding:14px;margin-top:8px;margin-bottom:12px;border:1px solid #59436e;border-radius:9px;background:#140e20;color:white;font-size:15px}
+label{font-size:14px;color:#d7c8e9}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+nav button{margin:0;padding:12px 5px;font-size:13px}
+.page{display:none}
+.page.active{display:block}
+.result{padding:14px;border-radius:10px;background:#302143;margin-top:10px;display:none}
+.success{color:#83e6a5}
+.error{color:#ff8585}
+.muted{color:#bcaed0;font-size:13px}
+.transaction{padding:13px 0;border-bottom:1px solid #49345f}
 .transaction:last-child{border:0}
 .amount{font-weight:bold}
-footer{text-align:center;color:#92889e;font-size:11px;padding:20px}
+.notice{font-size:12px;color:#bcaed0;line-height:1.5}
 </style>
 </head>
 <body>
+
 <header>
 <h1>NEXTA BANK</h1>
-<p>Seu banco digital</p>
+<p>Sua área financeira</p>
 </header>
 
 <main>
-<section class="card">
-<div class="small">SALDO DISPONÍVEL</div>
-<div class="balance" id="balance">R$ 0,00</div>
-<button class="secondary" onclick="toggleBalance()">Mostrar / ocultar</button>
-</section>
+<nav>
+<button class="secondary" onclick="showPage('home')">Início</button>
+<button class="secondary" onclick="showPage('pix')">Pix</button>
+<button class="secondary" onclick="showPage('history')">Extrato</button>
+</nav>
 
-<section class="card">
-<h3>Acesso rápido</h3>
-<div class="actions">
-<button onclick="showPage('pix')">Pix</button>
-<button class="secondary" onclick="showPage('extrato')">Extrato</button>
-<button class="secondary" onclick="showPage('saldo')">Gerenciar saldo</button>
-<button class="secondary" onclick="showPage('inicio')">Início</button>
+<section id="home" class="page active">
+<div class="card">
+<div class="balance-label">Saldo disponível</div>
+<div class="balance" id="balance">R$ 1.000,00</div>
+<button class="secondary" onclick="toggleBalance()">Mostrar / ocultar saldo</button>
+</div>
+
+<div class="card">
+<h3>Bem-vindo ao NEXTA BANK</h3>
+<p class="muted">Consulte seu saldo e acesse suas movimentações.</p>
+<button onclick="showPage('pix')">Acessar Pix</button>
 </div>
 </section>
 
-<section class="card hidden" id="pix">
+<section id="pix" class="page">
+<div class="card">
 <h2>Pix</h2>
-<label>Tipo de chave</label>
-<select id="keyType">
-<option value="telefone">Telefone</option>
-<option value="email">E-mail</option>
-<option value="nome">Nome do destinatário</option>
-<option value="copia">Pix copia e cola</option>
-</select>
+<p class="muted">Informe o nome de quem deseja consultar.</p>
 
-<label>Chave ou nome</label>
-<input id="pixKey" placeholder="Digite ou cole a chave">
-<button onclick="lookupRecipient()">Consultar destinatário</button>
+<label for="recipientName">Nome do destinatário</label>
+<input id="recipientName" type="text" placeholder="Digite o nome completo">
 
-<div id="recipientResult" class="result hidden"></div>
+<button type="button" onclick="consultRecipient()">Consultar destinatário</button>
 
-<label>Valor (R$)</label>
-<input id="pixAmount" type="number" min="0.01" step="0.01" placeholder="0,00">
+<div id="recipientResult" class="result"></div>
 
-<label>Descrição</label>
-<input id="pixDescription" placeholder="Descrição da operação">
+<div id="transferFields" style="display:none">
+<hr style="border-color:#49345f;margin:20px 0">
 
-<button onclick="makeTransfer()">Continuar</button>
-<p class="small">Operações registradas somente neste site. Não há conexão com o sistema Pix.</p>
+<label for="amount">Valor da movimentação</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex.: 50,00">
+
+<label for="description">Descrição</label>
+<input id="description" type="text" placeholder="Descrição (opcional)">
+
+<button type="button" onclick="continueTransfer()">Continuar</button>
+<div id="transferMessage" class="result"></div>
+</div>
+</div>
 </section>
 
-<section class="card hidden" id="extrato">
+<section id="history" class="page">
+<div class="card">
 <h2>Extrato</h2>
 <div id="transactions"></div>
+</div>
 </section>
 
-<section class="card hidden" id="saldo">
-<h2>Gerenciar saldo interno</h2>
-<label>Valor (R$)</label>
-<input id="adjustAmount" type="number" min="0.01" step="0.01" placeholder="0,00">
-<button onclick="adjustBalance('add')">Adicionar saldo</button>
-<button class="danger" onclick="adjustBalance('remove')">Retirar saldo</button>
-</section>
-
-<section class="card hidden" id="receipt">
-<h2>Registro NEXTA BANK</h2>
+<section id="receipt" class="page">
+<div class="card">
+<h2>Movimentação registrada</h2>
 <div id="receiptContent"></div>
-<button onclick="showPage('inicio')">Voltar ao início</button>
+<button onclick="showPage('home')">Voltar ao início</button>
+</div>
 </section>
 
-<footer>
-NEXTA BANK · Registro interno de operações locais
-</footer>
+<p class="notice">As movimentações desta página são registros locais do site. Não enviam nem recebem transferências Pix reais.</p>
 </main>
 
 <script>
-const RECIPIENT = {
-  name: "Rômulo Yan Ramos Lafetá",
-  phone: "3899628062",
-  email: "romuloyan@meo.example",
-  institution: "NEXTA BANK"
-};
+const recipients = [
+  {
+    name: "Rômulo Yan Ramos Lafetá",
+    institution: "NEXTA BANK",
+    keyType: "Telefone",
+    key: "38 99628062"
+  }
+];
 
 let balance = Number(localStorage.getItem("nexta_balance"));
 if (!Number.isFinite(balance)) balance = 1000;
 
-let transactions = JSON.parse(localStorage.getItem("nexta_transactions") || "[]");
-
-if (localStorage.getItem("nexta_bonus_applied") !== "yes") {
-  const previous = balance;
-  balance *= 2;
-  transactions.unshift({
-    type: "Ajuste de saldo interno",
-    description: "Crédito interno de ajuste",
-    amount: balance - previous,
-    date: new Date().toLocaleString("pt-BR"),
-    id: "AJ" + Date.now()
-  });
-  localStorage.setItem("nexta_bonus_applied", "yes");
+let transactions = [];
+try {
+  transactions = JSON.parse(localStorage.getItem("nexta_transactions") || "[]");
+  if (!Array.isArray(transactions)) transactions = [];
+} catch {
+  transactions = [];
 }
 
-save();
-renderBalance();
-renderTransactions();
-
-let balanceVisible = true;
-let recipientFound = false;
+let selectedRecipient = null;
+let balanceHidden = false;
 
 function money(value) {
   return Number(value).toLocaleString("pt-BR", {
@@ -144,180 +138,168 @@ function money(value) {
   });
 }
 
-function save() {
-  localStorage.setItem("nexta_balance", balance);
+function saveData() {
+  localStorage.setItem("nexta_balance", String(balance));
   localStorage.setItem("nexta_transactions", JSON.stringify(transactions));
 }
 
-function renderBalance() {
+function updateBalance() {
   document.getElementById("balance").textContent =
-    balanceVisible ? money(balance) : "••••••";
+    balanceHidden ? "••••••" : money(balance);
 }
 
 function toggleBalance() {
-  balanceVisible = !balanceVisible;
-  renderBalance();
+  balanceHidden = !balanceHidden;
+  updateBalance();
 }
 
 function showPage(page) {
-  ["pix","extrato","saldo","receipt"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
   });
+  document.getElementById(page).classList.add("active");
 
-  if (page !== "inicio") {
-    document.getElementById(page).classList.remove("hidden");
-  }
-
-  if (page === "extrato") renderTransactions();
+  if (page === "history") renderTransactions();
+  updateBalance();
 }
 
-function normalize(value) {
-  return value.trim().toLowerCase();
-}
-
-function lookupRecipient() {
-  const type = document.getElementById("keyType").value;
-  const value = normalize(document.getElementById("pixKey").value);
-  const digits = value.replace(/\D/g, "");
-
-  const matchesPhone =
-    (type === "telefone" || type === "copia") &&
-    digits === RECIPIENT.phone;
-
-  const matchesEmail =
-    (type === "email" || type === "copia") &&
-    value === RECIPIENT.email.toLowerCase();
-
-  const matchesName =
-    (type === "nome" || type === "copia") &&
-    value === RECIPIENT.name.toLowerCase();
-
-  recipientFound = matchesPhone || matchesEmail || matchesName;
-
+function consultRecipient() {
+  const typedName = document.getElementById("recipientName").value.trim();
   const result = document.getElementById("recipientResult");
-  result.classList.remove("hidden");
+  const fields = document.getElementById("transferFields");
+  const message = document.getElementById("transferMessage");
 
-  if (recipientFound) {
-    result.innerHTML =
-      '<strong class="good">Destinatário encontrado</strong>' +
-      '<p>Titular: ' + RECIPIENT.name + '</p>' +
-      '<p>Instituição: ' + RECIPIENT.institution + '</p>';
-  } else {
-    result.innerHTML =
-      '<strong class="bad">Destinatário não encontrado</strong>' +
-      '<p class="small">Confira a chave ou o nome informado.</p>';
-  }
-}
+  selectedRecipient = null;
+  fields.style.display = "none";
+  message.style.display = "none";
 
-function makeTransfer() {
-  if (!recipientFound) {
-    alert("Consulte e confirme o destinatário primeiro.");
+  if (!typedName) {
+    result.style.display = "block";
+    result.innerHTML = '<span class="error">Digite o nome do destinatário.</span>';
     return;
   }
 
-  const amount = Number(document.getElementById("pixAmount").value);
-  const description =
-    document.getElementById("pixDescription").value.trim() || "Transferência interna";
+  const found = recipients.find(person =>
+    person.name.toLocaleLowerCase("pt-BR") === typedName.toLocaleLowerCase("pt-BR")
+  );
+
+  result.style.display = "block";
+
+  if (!found) {
+    result.innerHTML = '<span class="error">Destinatário não encontrado.</span>';
+    return;
+  }
+
+  selectedRecipient = found;
+
+  result.innerHTML = `
+    <div class="success"><strong>Destinatário encontrado!</strong></div>
+    <p><strong>Nome:</strong> ${escapeHTML(found.name)}</p>
+    <p><strong>Instituição:</strong> ${escapeHTML(found.institution)}</p>
+    <p><strong>Tipo de chave:</strong> ${escapeHTML(found.keyType)}</p>
+    <p><strong>Chave:</strong> ${escapeHTML(found.key)}</p>
+  `;
+
+  fields.style.display = "block";
+}
+
+function continueTransfer() {
+  const message = document.getElementById("transferMessage");
+  const amountInput = document.getElementById("amount");
+  const descriptionInput = document.getElementById("description");
+
+  message.style.display = "block";
+
+  if (!selectedRecipient) {
+    message.innerHTML = '<span class="error">Consulte um destinatário antes de continuar.</span>';
+    return;
+  }
+
+  const amount = Number(amountInput.value);
 
   if (!Number.isFinite(amount) || amount <= 0) {
-    alert("Digite um valor válido.");
+    message.innerHTML = '<span class="error">Digite um valor válido.</span>';
     return;
   }
 
   if (amount > balance) {
-    alert("Saldo interno insuficiente.");
+    message.innerHTML = '<span class="error"><strong>Saldo insuficiente!</strong><br>Seu saldo disponível é ' + money(balance) + '.</span>';
     return;
   }
 
-  if (!confirm("Registrar essa operação interna de " + money(amount) + "?")) return;
+  const confirmed = confirm(
+    "Confirmar movimentação local de " + money(amount) +
+    " para " + selectedRecipient.name + "?"
+  );
 
-  balance -= amount;
+  if (!confirmed) return;
 
-  const tx = {
-    type: "Transferência interna",
-    description: description,
-    recipient: RECIPIENT.name,
-    amount: -amount,
+  balance = Math.round((balance - amount) * 100) / 100;
+
+  const transaction = {
+    id: Date.now(),
+    name: selectedRecipient.name,
+    institution: selectedRecipient.institution,
+    amount: amount,
+    description: descriptionInput.value.trim() || "Movimentação",
     date: new Date().toLocaleString("pt-BR"),
-    id: "NX" + Date.now()
+    type: "Saída"
   };
 
-  transactions.unshift(tx);
-  save();
-  renderBalance();
-  renderTransactions();
+  transactions.unshift(transaction);
+  saveData();
+  updateBalance();
 
-  document.getElementById("receiptContent").innerHTML =
-    "<p><strong>Operação registrada</strong></p>" +
-    "<p>Titular: " + RECIPIENT.name + "</p>" +
-    "<p>Instituição: NEXTA BANK</p>" +
-    "<p>Valor: " + money(amount) + "</p>" +
-    "<p>Descrição: " + description + "</p>" +
-    "<p>Identificador: " + tx.id + "</p>" +
-    "<p class='small'>Registro interno. Não é comprovante de pagamento bancário.</p>";
+  document.getElementById("receiptContent").innerHTML = `
+    <p class="success"><strong>Movimentação registrada!</strong></p>
+    <p><strong>Destinatário:</strong> ${escapeHTML(transaction.name)}</p>
+    <p><strong>Instituição:</strong> ${escapeHTML(transaction.institution)}</p>
+    <p><strong>Valor:</strong> ${money(transaction.amount)}</p>
+    <p><strong>Descrição:</strong> ${escapeHTML(transaction.description)}</p>
+    <p><strong>Data:</strong> ${escapeHTML(transaction.date)}</p>
+    <p class="notice">Registro local do site — não é comprovante de transferência Pix.</p>
+  `;
 
-  document.getElementById("pixKey").value = "";
-  document.getElementById("pixAmount").value = "";
-  document.getElementById("pixDescription").value = "";
-  document.getElementById("recipientResult").classList.add("hidden");
-  recipientFound = false;
+  amountInput.value = "";
+  descriptionInput.value = "";
+  selectedRecipient = null;
+  document.getElementById("recipientName").value = "";
+  document.getElementById("recipientResult").style.display = "none";
+  document.getElementById("transferFields").style.display = "none";
 
   showPage("receipt");
 }
 
-function adjustBalance(action) {
-  const amount = Number(document.getElementById("adjustAmount").value);
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    alert("Digite um valor válido.");
-    return;
-  }
-
-  if (action === "remove" && amount > balance) {
-    alert("Saldo interno insuficiente.");
-    return;
-  }
-
-  balance += action === "add" ? amount : -amount;
-
-  transactions.unshift({
-    type: action === "add" ? "Adição de saldo interno" : "Retirada de saldo interno",
-    description: "Ajuste manual",
-    amount: action === "add" ? amount : -amount,
-    date: new Date().toLocaleString("pt-BR"),
-    id: "AJ" + Date.now()
-  });
-
-  save();
-  renderBalance();
-  renderTransactions();
-  document.getElementById("adjustAmount").value = "";
-  alert("Saldo interno atualizado.");
-}
-
 function renderTransactions() {
-  const area = document.getElementById("transactions");
+  const container = document.getElementById("transactions");
 
-  if (!transactions.length) {
-    area.innerHTML = '<p class="small">Nenhuma movimentação registrada.</p>';
+  if (transactions.length === 0) {
+    container.innerHTML = '<p class="muted">Nenhuma movimentação registrada.</p>';
     return;
   }
 
-  area.innerHTML = transactions.map(tx => {
-    const value = Number(tx.amount) || 0;
-    const color = value >= 0 ? "good" : "bad";
-
-    return `
-      <div class="transaction">
-        <strong>${tx.type}</strong>
-        <div>${tx.description || ""}</div>
-        <div class="amount ${color}">${money(value)}</div>
-        <div class="small">${tx.date || ""}</div>
-        <div class="small">${tx.id || ""}</div>
-      </div>
-    `;
-  }).join("");
+  container.innerHTML = transactions.map(item => `
+    <div class="transaction">
+      <strong>${escapeHTML(item.name || item.description || "Movimentação")}</strong>
+      <div class="muted">${escapeHTML(item.date || "")}</div>
+      <div class="amount error">-${money(item.amount)}</div>
+      <div class="muted">${escapeHTML(item.description || "")}</div>
+    </div>
+  `).join("");
 }
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+updateBalance();
+renderTransactions();
 </script>
 </body>
 </html>
