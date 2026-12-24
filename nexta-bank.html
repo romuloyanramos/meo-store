@@ -10,7 +10,7 @@
 body{margin:0;background:#090711;color:#fff;font-family:Arial,sans-serif}
 header{padding:25px 20px;background:linear-gradient(135deg,#25104d,#100b20);border-bottom:1px solid #39205c}
 .header-content{max-width:650px;margin:auto}
-.logo{font-size:26px;font-weight:900;letter-spacing:1px;color:#fff}
+.logo{font-size:26px;font-weight:900;letter-spacing:1px}
 .logo span{color:#bd8aff}
 .subtitle{font-size:13px;color:#c7b4df;margin-top:6px}
 main{max-width:650px;margin:auto;padding:18px}
@@ -20,9 +20,9 @@ main{max-width:650px;margin:auto;padding:18px}
 .balance-card{background:linear-gradient(135deg,#7027cb,#32105d);border:0;padding:23px}
 .small{font-size:13px;color:#d8c7ef}
 .balance{font-size:32px;font-weight:bold;margin:12px 0}
-.balance-actions{display:flex;gap:9px}
+.balance-actions{display:flex;gap:9px;flex-wrap:wrap}
 button{border:0;border-radius:11px;padding:14px;background:#873de0;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#292037}
 .small-btn{padding:9px 12px;font-size:12px}
 h2{font-size:20px;margin:0 0 16px}
@@ -96,10 +96,19 @@ hr{border:0;border-top:1px solid #302044;margin:20px 0}
  <button class="back" onclick="showPage('home')">← Voltar</button>
  <div class="card">
   <h2>⚡ Área Pix</h2>
-  <p class="muted">Consulte o destinatário pelo nome.</p>
+  <p class="muted">Escolha como deseja identificar o destinatário.</p>
 
-  <label>Nome do destinatário</label>
-  <input id="recipientName" placeholder="Digite o nome completo">
+  <label for="keyType">Tipo de identificação</label>
+  <select id="keyType" onchange="updatePlaceholder()">
+   <option value="Chave Pix">Chave Pix</option>
+   <option value="Pix Copia e Cola">Pix Copia e Cola</option>
+   <option value="CPF">CPF</option>
+   <option value="Número de telefone">Número de telefone</option>
+   <option value="Gmail">Gmail</option>
+  </select>
+
+  <label for="recipientKey">Chave ou informação do destinatário</label>
+  <input id="recipientKey" placeholder="Digite a chave Pix">
 
   <button class="full" onclick="consultRecipient()">Consultar destinatário</button>
 
@@ -107,10 +116,10 @@ hr{border:0;border-top:1px solid #302044;margin:20px 0}
 
   <div id="transferFields" style="display:none">
    <hr>
-   <label>Valor</label>
+   <label for="amount">Valor</label>
    <input id="amount" type="number" min="0.01" step="0.01" placeholder="R$ 0,00">
 
-   <label>Descrição</label>
+   <label for="description">Descrição</label>
    <input id="description" placeholder="Descrição da movimentação">
 
    <button class="full" onclick="continueTransfer()">Continuar</button>
@@ -132,10 +141,8 @@ hr{border:0;border-top:1px solid #302044;margin:20px 0}
  <div class="card">
   <h2>💰 Gerenciar saldo</h2>
   <p class="muted">Saldo atual: <strong id="manageBalance"></strong></p>
-
-  <label>Valor</label>
+  <label for="manageAmount">Valor</label>
   <input id="manageAmount" type="number" min="0.01" step="0.01" placeholder="Digite o valor">
-
   <button class="full" onclick="changeBalance('add')">Adicionar crédito local</button>
   <button class="full secondary" onclick="changeBalance('remove')">Retirar saldo local</button>
   <div id="manageMessage" class="result"></div>
@@ -178,12 +185,16 @@ hr{border:0;border-top:1px solid #302044;margin:20px 0}
 <footer>NEXTA BANK · Área financeira</footer>
 
 <script>
-const recipients=[
+const recipients = [
  {
   name:"Rômulo Yan Ramos Lafetá",
   institution:"NEXTA BANK",
-  keyType:"Telefone",
-  key:"38 99628062"
+  entries:[
+   {type:"Número de telefone",value:"38 99628062"},
+   {type:"Gmail",value:"romulo@nexta.local"},
+   {type:"Chave Pix",value:"romulo@nexta.local"},
+   {type:"Pix Copia e Cola",value:"NEXTA-LOCAL-ROMULO-001"}
+  ]
  }
 ];
 
@@ -197,6 +208,7 @@ try{
 }catch(e){transactions=[]}
 
 let selectedRecipient=null;
+let selectedEntry=null;
 let hidden=false;
 
 function money(v){
@@ -232,25 +244,58 @@ function showPage(id){
  update();
 }
 
+function updatePlaceholder(){
+ const type=document.getElementById("keyType").value;
+ const input=document.getElementById("recipientKey");
+ const placeholders={
+  "Chave Pix":"Digite a chave Pix",
+  "Pix Copia e Cola":"Cole o código aqui",
+  "CPF":"Digite o CPF",
+  "Número de telefone":"Digite o telefone",
+  "Gmail":"Digite o endereço de e-mail"
+ };
+ input.placeholder=placeholders[type];
+ input.value="";
+ document.getElementById("recipientResult").style.display="none";
+ document.getElementById("transferFields").style.display="none";
+ selectedRecipient=null;
+ selectedEntry=null;
+}
+
+function normalize(value){
+ return String(value).trim().toLocaleLowerCase("pt-BR").replace(/\s/g,"");
+}
+
 function consultRecipient(){
- const name=document.getElementById("recipientName").value.trim();
+ const type=document.getElementById("keyType").value;
+ const value=document.getElementById("recipientKey").value.trim();
  const result=document.getElementById("recipientResult");
  const fields=document.getElementById("transferFields");
- const message=document.getElementById("transferMessage");
 
  selectedRecipient=null;
+ selectedEntry=null;
  fields.style.display="none";
- message.style.display="none";
+ document.getElementById("transferMessage").style.display="none";
  result.style.display="block";
 
- if(!name){
-  result.innerHTML='<span class="red">Digite o nome do destinatário.</span>';
+ if(!value){
+  result.innerHTML='<span class="red">Preencha o campo para consultar.</span>';
   return;
  }
 
- const found=recipients.find(r=>
-  r.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR")
- );
+ let found=null;
+ let entry=null;
+
+ for(const person of recipients){
+  const match=person.entries.find(item=>
+   item.type===type && normalize(item.value)===normalize(value)
+  );
+  if(match){
+   found=person;
+   entry=match;
+   break;
+  }
+ }
 
  if(!found){
   result.innerHTML='<span class="red">Destinatário não encontrado.</span>';
@@ -258,12 +303,14 @@ function consultRecipient(){
  }
 
  selectedRecipient=found;
+ selectedEntry=entry;
+
  result.innerHTML=`
   <strong class="green">✓ Destinatário encontrado</strong>
-  <p><span class="muted">Nome</span><br>${safe(found.name)}</p>
+  <p><span class="muted">Nome do destinatário</span><br><strong>${safe(found.name)}</strong></p>
   <p><span class="muted">Instituição</span><br>${safe(found.institution)}</p>
-  <p><span class="muted">Tipo de chave</span><br>${safe(found.keyType)}</p>
-  <p><span class="muted">Chave</span><br>${safe(found.key)}</p>
+  <p><span class="muted">Tipo</span><br>${safe(entry.type)}</p>
+  <p><span class="muted">Chave informada</span><br>${safe(entry.value)}</p>
  `;
  fields.style.display="block";
 }
@@ -275,7 +322,7 @@ function continueTransfer(){
 
  message.style.display="block";
 
- if(!selectedRecipient){
+ if(!selectedRecipient||!selectedEntry){
   message.innerHTML='<span class="red">Consulte um destinatário primeiro.</span>';
   return;
  }
@@ -290,12 +337,15 @@ function continueTransfer(){
   return;
  }
 
- if(!confirm("Registrar movimentação local de "+money(amount)+"?"))return;
+ if(!confirm("Registrar movimentação local de "+money(amount)+" para "+selectedRecipient.name+"?"))return;
 
  balance=Math.round((balance-amount)*100)/100;
 
  const item={
   name:selectedRecipient.name,
+  institution:selectedRecipient.institution,
+  keyType:selectedEntry.type,
+  key:selectedEntry.value,
   amount,
   description:description||"Movimentação",
   date:new Date().toLocaleString("pt-BR"),
@@ -307,19 +357,23 @@ function continueTransfer(){
 
  document.getElementById("receiptContent").innerHTML=`
   <p class="green"><strong>Movimentação registrada!</strong></p>
-  <p>Destinatário: ${safe(item.name)}</p>
-  <p>Valor: <strong>${money(item.amount)}</strong></p>
-  <p>Descrição: ${safe(item.description)}</p>
-  <p>Data: ${safe(item.date)}</p>
+  <p><span class="muted">Destinatário</span><br>${safe(item.name)}</p>
+  <p><span class="muted">Instituição</span><br>${safe(item.institution)}</p>
+  <p><span class="muted">Tipo de identificação</span><br>${safe(item.keyType)}</p>
+  <p><span class="muted">Chave informada</span><br>${safe(item.key)}</p>
+  <p><span class="muted">Valor</span><br><strong>${money(item.amount)}</strong></p>
+  <p><span class="muted">Descrição</span><br>${safe(item.description)}</p>
+  <p><span class="muted">Data</span><br>${safe(item.date)}</p>
   <p class="notice">Registro local — não é comprovante Pix.</p>
  `;
 
- document.getElementById("recipientName").value="";
+ document.getElementById("recipientKey").value="";
  document.getElementById("amount").value="";
  document.getElementById("description").value="";
  document.getElementById("recipientResult").style.display="none";
  document.getElementById("transferFields").style.display="none";
  selectedRecipient=null;
+ selectedEntry=null;
 
  showPage("receipt");
 }
@@ -402,6 +456,7 @@ function renderRecent(){
 
 update();
 renderHistory();
+updatePlaceholder();
 </script>
 </body>
 </html>
