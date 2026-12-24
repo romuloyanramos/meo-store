@@ -58,11 +58,11 @@
 <div class="panel"><h2>Pagamento Pix</h2>
 <p>Pedido: <strong id="paymentOrder"></strong></p>
 <div class="total" id="paymentTotal"></div>
-<p>Pix Copia e Cola de teste:</p>
+<p>Código de pagamento de teste:</p>
 <div class="code" id="pixCode"></div>
 <button onclick="copyPix()">Copiar código</button>
 <button class="secondary" onclick="location.href='nexta-bank.html'">Abrir NEXTA BANK</button>
-<p class="notice">No NEXTA BANK, cole o código para confirmar o pagamento dentro da simulação.</p>
+<p class="notice">No NEXTA BANK, selecione Pix Copia e Cola e cole o código para atualizar o pedido nesta simulação.</p>
 </div>
 </section>
 
@@ -93,62 +93,185 @@ const products=[
 ];
 
 let category="Todos";
-let cart=JSON.parse(localStorage.getItem("meo_cart")||"[]");
-let orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");
+let cart=[];
+let orders=[];
+try{cart=JSON.parse(localStorage.getItem("meo_cart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+try{orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");if(!Array.isArray(orders))orders=[];}catch(e){orders=[];}
+
+// Compatibilidade com pedidos antigos: o banco procura o campo pixCode.
+let migrated=false;
+orders=orders.map(o=>{
+ if(!o.pixCode&&o.code){migrated=true;return {...o,pixCode:o.code};}
+ return o;
+});
 let currentOrder=null;
 const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function save(){localStorage.setItem("meo_cart",JSON.stringify(cart));localStorage.setItem("meo_orders",JSON.stringify(orders));}
-function page(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="cart")renderCart();if(id==="orders")renderOrders();window.scrollTo(0,0);}
-function filterButtons(btn){document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("selected"));btn.classList.add("selected");}
-function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(category==="Todos"||p.cat===category)&&(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q));
-document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">Adicionar ao carrinho</button></div></article>`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
+
+function save(){
+ localStorage.setItem("meo_cart",JSON.stringify(cart));
+ localStorage.setItem("meo_orders",JSON.stringify(orders));
 }
-function add(id){let x=cart.find(p=>p.id===id);if(x)x.qty++;else cart.push({id,qty:1});save();updateCount();alert("Adicionado ao carrinho!");}
+if(migrated)save();
+
+function page(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="cart")renderCart();
+ if(id==="orders")renderOrders();
+ window.scrollTo(0,0);
+}
+
+function filterButtons(btn){
+ document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("selected"));
+ btn.classList.add("selected");
+}
+
+function renderProducts(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(category==="Todos"||p.cat===category)&&(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q));
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">Adicionar ao carrinho</button></div></article>`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
+}
+
+function add(id){
+ let x=cart.find(p=>p.id===id);
+ if(x)x.qty++;
+ else cart.push({id,qty:1});
+ save();updateCount();alert("Adicionado ao carrinho!");
+}
+
 function updateCount(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0);}
 function total(){return cart.reduce((s,i)=>s+products.find(p=>p.id===i.id).price*i.qty,0);}
+
 function renderCart(){
-let el=document.getElementById("cartItems");
-el.innerHTML=cart.length?cart.map(i=>{let p=products.find(x=>x.id===i.id);return `<div class="item"><div><b>${p.name}</b><small>${money(p.price)} × ${i.qty}</small></div><div><button class="secondary" onclick="qty(${i.id},-1)">−</button> <button class="secondary" onclick="qty(${i.id},1)">+</button> <button onclick="removeItem(${i.id})">×</button></div></div>`}).join(""):'<div class="empty">Carrinho vazio.</div>';
-document.getElementById("cartTotal").textContent="Total: "+money(total());
+ let el=document.getElementById("cartItems");
+ el.innerHTML=cart.length?cart.map(i=>{
+  let p=products.find(x=>x.id===i.id);
+  return `<div class="item"><div><b>${p.name}</b><small>${money(p.price)} × ${i.qty}</small></div><div><button class="secondary" onclick="qty(${i.id},-1)">−</button> <button class="secondary" onclick="qty(${i.id},1)">+</button> <button onclick="removeItem(${i.id})">×</button></div></div>`;
+ }).join(""):'<div class="empty">Carrinho vazio.</div>';
+ document.getElementById("cartTotal").textContent="Total: "+money(total());
 }
-function qty(id,n){let i=cart.find(x=>x.id===id);if(i)i.qty+=n;if(i&&i.qty<=0)removeItem(id);else{save();renderCart();updateCount();}}
+
+function qty(id,n){
+ let i=cart.find(x=>x.id===id);
+ if(i)i.qty+=n;
+ if(i&&i.qty<=0)removeItem(id);
+ else{save();renderCart();updateCount();}
+}
+
 function removeItem(id){cart=cart.filter(x=>x.id!==id);save();renderCart();updateCount();}
-function checkout(){if(!cart.length){alert("Carrinho vazio.");return;}document.getElementById("checkoutTotal").textContent="Total: "+money(total());page("checkout");}
+
+function checkout(){
+ if(!cart.length){alert("Carrinho vazio.");return;}
+ document.getElementById("checkoutTotal").textContent="Total: "+money(total());
+ page("checkout");
+}
+
 function createOrder(){
-let name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),city=document.getElementById("city").value.trim();
-if(!name||!phone||!address||!city){alert("Preencha todos os campos.");return;}
-let id="ME0-"+Date.now();
-let code="NEXTA-TESTE-"+id+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
-let order={id,name,phone,address,city,items:cart.map(i=>{let p=products.find(x=>x.id===i.id);return {name:p.name,price:p.price,qty:i.qty};}),total:total(),code,status:"Aguardando pagamento",date:new Date().toLocaleString("pt-BR")};
-orders.unshift(order);cart=[];save();updateCount();currentOrder=order;
-localStorage.setItem("nexta_pending_order",JSON.stringify({id:order.id,code:order.code,total:order.total}));
-showPayment(order);
+ let name=document.getElementById("name").value.trim();
+ let phone=document.getElementById("phone").value.trim();
+ let address=document.getElementById("address").value.trim();
+ let city=document.getElementById("city").value.trim();
+
+ if(!name||!phone||!address||!city){alert("Preencha todos os campos.");return;}
+
+ let id="ME0-"+Date.now();
+ let code="NEXTA-TESTE-"+id+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+
+ let order={
+  id,
+  name,
+  phone,
+  address,
+  city,
+  items:cart.map(i=>{
+   let p=products.find(x=>x.id===i.id);
+   return {name:p.name,price:p.price,qty:i.qty};
+  }),
+  total:total(),
+  code,
+  pixCode:code,
+  status:"Aguardando pagamento",
+  date:new Date().toLocaleString("pt-BR")
+ };
+
+ orders.unshift(order);
+ cart=[];
+ save();
+ updateCount();
+ currentOrder=order;
+
+ localStorage.setItem("nexta_pending_order",JSON.stringify({
+  id:order.id,
+  code:order.pixCode,
+  pixCode:order.pixCode,
+  total:order.total
+ }));
+
+ showPayment(order);
 }
+
 function showPayment(o){
-document.getElementById("paymentOrder").textContent=o.id;
-document.getElementById("paymentTotal").textContent=money(o.total);
-document.getElementById("pixCode").textContent=o.code;
-page("payment");
+ document.getElementById("paymentOrder").textContent=o.id;
+ document.getElementById("paymentTotal").textContent=money(o.total);
+ document.getElementById("pixCode").textContent=o.pixCode||o.code;
+ page("payment");
 }
-function copyPix(){let t=document.getElementById("pixCode").textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>alert("Código copiado!")).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
-function fallbackCopy(t){let a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("Código copiado!");}
+
+function copyPix(){
+ let t=document.getElementById("pixCode").textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(()=>alert("Código copiado!")).catch(()=>fallbackCopy(t));
+ }else fallbackCopy(t);
+}
+
+function fallbackCopy(t){
+ let a=document.createElement("textarea");
+ a.value=t;document.body.appendChild(a);a.select();
+ document.execCommand("copy");a.remove();
+ alert("Código copiado!");
+}
+
 function renderOrders(){
-document.getElementById("ordersList").innerHTML=orders.length?orders.map(o=>`<div class="item"><div><b>${o.id}</b><small>${o.date} · ${money(o.total)}</small><small class="status">${o.status}</small></div><button onclick="details('${o.id}')">Detalhes</button></div>`).join(""):'<div class="empty">Nenhum pedido ainda.</div>';
+ document.getElementById("ordersList").innerHTML=orders.length?orders.map(o=>`
+  <div class="item">
+   <div><b>${o.id}</b><small>${o.date} · ${money(o.total)}</small><small class="status">${o.status}</small></div>
+   <button onclick="details('${o.id}')">Detalhes</button>
+  </div>
+ `).join(""):'<div class="empty">Nenhum pedido ainda.</div>';
 }
+
 function details(id){
-let o=orders.find(x=>x.id===id);if(!o)return;
-document.getElementById("detailsContent").innerHTML=`<p><b>${o.id}</b></p><p class="status">Status: ${o.status}</p><p>Data: ${o.date}</p><h3>Produtos</h3>${o.items.map(i=>`<div class="item">${i.name} × ${i.qty}<b>${money(i.price*i.qty)}</b></div>`).join("")}<div class="total">Total: ${money(o.total)}</div><h3>Entrega</h3><p>${o.name}</p><p>${o.phone}</p><p>${o.address}, ${o.city}</p><div class="code">${o.code}</div>`;
-page("details");
+ let o=orders.find(x=>x.id===id);
+ if(!o)return;
+ document.getElementById("detailsContent").innerHTML=`
+  <p><b>${o.id}</b></p>
+  <p class="status">Status: ${o.status}</p>
+  <p>Data: ${o.date}</p>
+  <h3>Produtos</h3>
+  ${o.items.map(i=>`<div class="item">${i.name} × ${i.qty}<b>${money(i.price*i.qty)}</b></div>`).join("")}
+  <div class="total">Total: ${money(o.total)}</div>
+  <h3>Entrega</h3>
+  <p>${o.name}</p><p>${o.phone}</p><p>${o.address}, ${o.city}</p>
+  <div class="code">${o.pixCode||o.code}</div>
+ `;
+ page("details");
 }
+
 function refreshOrders(){
-orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");
-if(document.getElementById("orders").classList.contains("active"))renderOrders();
+ try{
+  let latest=JSON.parse(localStorage.getItem("meo_orders")||"[]");
+  if(Array.isArray(latest))orders=latest;
+ }catch(e){}
+ if(document.getElementById("orders").classList.contains("active"))renderOrders();
 }
+
 window.addEventListener("storage",refreshOrders);
 window.addEventListener("focus",refreshOrders);
-renderProducts();renderCart();renderOrders();updateCount();
+
+renderProducts();
+renderCart();
+renderOrders();
+updateCount();
 </script>
 </body>
 </html>
