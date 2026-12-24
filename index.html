@@ -4,247 +4,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXTA BANK</title>
+<title>MEO STORE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090711;color:white;font-family:Arial,sans-serif;min-height:100vh}
-header{padding:25px 20px;background:linear-gradient(135deg,#25104d,#100b20);border-bottom:1px solid #432477}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:#ad72ff}
-.subtitle{color:#aaa;font-size:12px;margin-top:5px}
-.container{max-width:650px;margin:auto;padding:20px}
-.balance{background:linear-gradient(135deg,#7027cb,#32105d);padding:25px;border-radius:20px;margin:15px 0 20px;box-shadow:0 8px 30px #5c1ca544}
-.balance small{color:#e1caff}
-.balance h1{font-size:34px;margin:12px 0}
-.balance button{background:#ffffff20;color:white;border:1px solid #ffffff55;padding:10px 15px;border-radius:10px;margin:5px 5px 0 0}
-.section-title{font-size:17px;margin:25px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.action{background:#171323;border:1px solid #33234b;border-radius:15px;padding:20px 12px;color:white;text-align:left;cursor:pointer}
-.symbol{font-size:25px;margin-bottom:12px}
-.action strong{display:block;margin-bottom:5px}
-.action small{color:#aaa}
-.card{background:#171323;border:1px solid #33234b;border-radius:16px;padding:18px;margin-top:12px}
-button{cursor:pointer}
-input{width:100%;padding:13px;margin:9px 0;border-radius:10px;border:1px solid #51416b;background:#0d0a16;color:white}
-.primary{background:#873de0;color:white;border:0;border-radius:10px;padding:13px;width:100%;font-weight:bold;margin-top:8px}
-.secondary{background:#292037;color:white;border:1px solid #51416b;padding:11px;border-radius:10px;margin-top:8px}
-.muted{color:#aaa;font-size:12px;line-height:1.6}
-.hidden{display:none}
-.item{padding:13px 0;border-bottom:1px solid #30253e;display:flex;justify-content:space-between;gap:10px}
-footer{text-align:center;color:#777;padding:30px;font-size:11px}
-.tag{display:inline-block;color:#d8b5ff;background:#52248b55;padding:5px 9px;border-radius:20px;font-size:11px;margin-top:10px}
+*{box-sizing:border-box}body{margin:0;background:#101018;color:#f5f5fa;font-family:Arial,sans-serif}header{background:#191827;padding:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #343047}header h1{margin:0;color:#a78bfa}nav{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:10px;padding:11px 15px;background:#8b5cf6;color:white;font-weight:bold;cursor:pointer}button.secondary{background:#292638}button.danger{background:#b83250}.container{max-width:1050px;margin:auto;padding:20px}.hero{padding:28px 0}.hero h2{font-size:30px;margin-bottom:8px}.muted{color:#aaa}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.product,.panel{background:#1c1b29;border:1px solid #343047;border-radius:16px;padding:17px}.picture{height:130px;border-radius:12px;background:linear-gradient(135deg,#30264e,#171625);display:grid;place-items:center;font-size:55px;margin-bottom:14px}.product h3{margin:8px 0}.price{color:#b69aff;font-size:22px;font-weight:bold}.product p{color:#aaa;line-height:1.45;min-height:42px}.product button{width:100%;margin-top:10px}.section{display:none}.section.active{display:block}.panel{margin-bottom:15px}input,textarea,select{width:100%;padding:13px;margin:7px 0 13px;border-radius:9px;border:1px solid #403b54;background:#11101a;color:white;font-size:15px}label{font-size:14px;color:#ccc}.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #343047}.total{font-size:23px;color:#b69aff;font-weight:bold}.pill{font-size:12px;background:#342b50;padding:5px 9px;border-radius:20px;color:#c7b5ff}footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">NEXTA <span>BANK</span></div>
-<div class="subtitle">SEU ESPAÇO FINANCEIRO DIGITAL</div>
+<h1>MEO STORE</h1>
+<nav>
+<button class="secondary" onclick="show('home')">Início</button>
+<button class="secondary" onclick="show('cart')">Carrinho (<span id="count">0</span>)</button>
+<button class="secondary" onclick="show('orders')">Pedidos</button>
+</nav>
 </header>
-
 <main class="container">
-
-<section id="home">
-<div class="balance">
-<small>SALDO DISPONÍVEL</small>
-<h1 id="saldo">R$ 1.000,00</h1>
-<button onclick="alterarSaldo(1)">+ Adicionar</button>
-<button onclick="alterarSaldo(-1)">− Diminuir</button>
-<div class="tag">Olá Tom</div>
-</div>
-
-<div class="section-title">Acesso rápido</div>
-<div class="grid">
-<button class="action" onclick="abrir('pix')"><div class="symbol">⚡</div><strong>Área Pix</strong><small>Pix demonstrativo</small></button>
-<button class="action" onclick="abrir('historico')"><div class="symbol">📋</div><strong>Extrato</strong><small>Movimentações</small></button>
-<button class="action" onclick="abrir('loja')"><div class="symbol">🛍️</div><strong>MEO STORE</strong><small>Acessar minha loja</small></button>
-<button class="action" onclick="abrir('perfil')"><div class="symbol">👤</div><strong>Minha conta</strong><small>Informações</small></button>
-</div>
-
-<div class="section-title">Últimas movimentações</div>
-<div class="card" id="ultimas"></div>
+<section id="home" class="section active">
+<div class="hero"><span class="pill">SUA LOJA DIGITAL</span><h2>Encontre o que procura.</h2><p class="muted">Confira os produtos disponíveis na MEO STORE.</p></div>
+<div class="grid" id="products"></div>
 </section>
-
-<section id="pix" class="hidden">
-<button class="secondary" onclick="abrir('home')">← Voltar</button>
-<h2 class="section-title">⚡ Área Pix</h2>
-<div class="card">
-<p>Transferência demonstrativa</p>
-<input id="recebedor" placeholder="Nome do recebedor">
-<input id="valorPix" type="number" min="0.01" step="0.01" placeholder="Valor em R$">
-<input id="chavePix" placeholder="Chave ou código demonstrativo">
-<button class="primary" onclick="gerarPix()">Gerar simulação</button>
-<p class="muted">Nenhuma transferência bancária real será realizada.</p>
-</div>
-<div id="resultadoPix"></div>
-</section>
-
-<section id="historico" class="hidden">
-<button class="secondary" onclick="abrir('home')">← Voltar</button>
-<h2 class="section-title">Extrato de movimentações</h2>
-<div class="card" id="listaHistorico"></div>
-</section>
-
-<section id="perfil" class="hidden">
-<button class="secondary" onclick="abrir('home')">← Voltar</button>
-<h2 class="section-title">Minha conta</h2>
-<div class="card">
-<h3>NEXTA BANK</h3>
-<p class="muted">Conta demonstrativa pessoal</p>
-<p class="muted">Instituição: NEXTA BANK</p>
-<div class="tag">banco</div>
+<section id="cart" class="section">
+<h2>Meu carrinho</h2>
+<div class="panel" id="cartItems"></div>
+<div class="panel">
+<h3>Entrega</h3>
+<label>Nome de quem vai receber</label><input id="customer" placeholder="Nome completo">
+<label>Endereço de entrega</label><textarea id="address" rows="3" placeholder="Digite o endereço de entrega"></textarea>
+<label>Observações</label><input id="notes" placeholder="Complemento ou referência (opcional)">
+<div class="total" id="cartTotal">Total: R$ 0,00</div>
+<button onclick="checkout()">Finalizar pedido</button>
 </div>
 </section>
-
-<section id="loja" class="hidden">
-<button class="secondary" onclick="abrir('home')">← Voltar</button>
-<h2 class="section-title">🛍️ MEO STORE</h2>
-<div class="card">
-<h3>Sua loja está chegando!</h3>
-<p class="muted">Aqui ficarão os produtos, carrinho, pedidos e acompanhamento de entrega.</p>
-</div>
+<section id="orders" class="section">
+<h2>Meus pedidos</h2><div id="orderList"></div>
 </section>
-
-<footer>
-NEXTA BANK © 2026<br>
-
-</footer>
 </main>
-
+<footer>MEO STORE · Ambiente pessoal com registros locais. Nenhuma compra ou entrega real é realizada.</footer>
 <script>
-const CHAVE='nexta_bank_dados_v1';
-
-function carregar(){
-  try{
-    const dados=JSON.parse(localStorage.getItem(CHAVE));
-    if(dados && typeof dados.saldo==='number' && Array.isArray(dados.historico)){
-      return dados;
-    }
-  }catch(e){}
-  return {saldo:1000,historico:[]};
-}
-
-let dados=carregar();
-let saldo=dados.saldo;
-let historico=dados.historico;
-
-function salvar(){
-  try{
-    localStorage.setItem(CHAVE,JSON.stringify({saldo,historico}));
-  }catch(e){
-    alert('Não foi possível salvar neste navegador.');
-  }
-}
-
-function moeda(v){
-  return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-}
-
-function escapar(s){
-  return String(s).replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
-  }[c]));
-}
-
-function atualizar(){
-  document.getElementById('saldo').textContent=moeda(saldo);
-
-  const html=historico.length
-    ? historico.slice(0,3).map(x=>`
-      <div class="item">
-        <span>${escapar(x.nome)}<br><small class="muted">${escapar(x.data)}</small></span>
-        <strong>${moeda(x.valor)}</strong>
-      </div>`).join('')
-    : '<p class="muted">Nenhuma movimentação registrada.</p>';
-
-  document.getElementById('ultimas').innerHTML=html;
-  document.getElementById('listaHistorico').innerHTML=
-    historico.length?historico.map(x=>`
-      <div class="item">
-        <span>${escapar(x.nome)}<br><small class="muted">${escapar(x.data)}</small></span>
-        <strong>${moeda(x.valor)}</strong>
-      </div>`).join(''):
-    '<p class="muted">Nenhuma movimentação.</p>';
-}
-
-function registrar(nome,valor){
-  historico.unshift({
-    nome,
-    valor,
-    data:new Date().toLocaleString('pt-BR')
-  });
-  salvar();
-  atualizar();
-}
-
-function abrir(id){
-  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-}
-
-function alterarSaldo(tipo){
-  const valor=Number(prompt('Digite o valor:'));
-  if(!Number.isFinite(valor)||valor<=0){
-    alert('Digite um valor válido.');
-    return;
-  }
-  if(tipo===-1&&valor>saldo){
-    alert('Saldo insuficiente.');
-    return;
-  }
-  saldo+=tipo*valor;
-  registrar(tipo===1?'Adição demonstrativa':'Redução demonstrativa',tipo*valor);
-}
-
-function gerarPix(){
-  const nome=document.getElementById('recebedor').value.trim();
-  const valor=Number(document.getElementById('valorPix').value);
-  const chave=document.getElementById('chavePix').value.trim();
-
-  if(!nome||!Number.isFinite(valor)||valor<=0||!chave){
-    alert('Preencha todos os campos corretamente.');
-    return;
-  }
-
-  if(valor>saldo){
-    alert('Saldo insuficiente.');
-    return;
-  }
-
-  const codigo='NEXTA-DEMO-'+Date.now();
-
-  document.getElementById('resultadoPix').innerHTML=`
-    <div class="card">
-      <h3>Resumo da simulação</h3>
-      <p class="muted">Recebedor</p>
-      <p>${escapar(nome)}</p>
-      <p class="muted">Instituição demonstrativa</p>
-      <p>NEXTA BANK</p>
-      <p class="muted">Valor</p>
-      <h2>${moeda(valor)}</h2>
-      <p class="muted">Código demonstrativo</p>
-      <p>${codigo}</p>
-      <div class="tag">SIMULAÇÃO · NÃO É UM PIX REAL</div>
-      <button class="primary" onclick="copiarCodigo('${codigo}')">Copiar código</button>
-    </div>`;
-
-  saldo-=valor;
-  registrar('Simulação Pix para '+nome,-valor);
-}
-
-function copiarCodigo(codigo){
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(codigo)
-      .then(()=>alert('Código copiar cola copiado!'))
-      .catch(()=>alert(codigo));
-  }else{
-    alert(codigo);
-  }
-}
-
-atualizar();
-salvar();
+const products=[
+{id:1,name:"PlayStation 2 completo (USADO)",price:450,emoji:"🎮",desc:"PlayStation 2 completo, 2 memory cards com OPL, conversor HDMI, cabo HDMI, cabo da fonte, 3 pen drives, controle, hub USB 4 portas e adaptador USB tipo C."},
+{id:2,name:"Gamepad X3 (USADO)",price:50,emoji:"🕹️",desc:"Controle Gamepad X3 usado com suporte e 4 modos de game."},
+{id:3,name:"REDMI 15C (USADO)",price:1000,emoji:"📱",desc:"256 GB, 4 GB de RAM + expansão virtual e conexão 4G."},
+{id:4,name:"Fone M90 Pro (USADO)",price:25,emoji:"🎧",desc:"Fone M90 Pro usado, com marcas de uso."},
+{id:5,name:"Notebook Multilaser Ultra",price:2349,emoji:"💻",desc:"Notebook com SSD NVMe, 256 GB de armazenamento e 8 GB de RAM, com um slot sobrando."},
+{id:6,name:"Sapato masculino nº 39",price:60,emoji:"👞",desc:"Sapato masculino, numeração 39."}
+];
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let cart=JSON.parse(localStorage.getItem("meo_cart")||"[]");
+let orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");
+function save(){localStorage.setItem("meo_cart",JSON.stringify(cart));localStorage.setItem("meo_orders",JSON.stringify(orders));updateCount()}
+function show(id){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");if(id==="cart")renderCart();if(id==="orders")renderOrders();window.scrollTo(0,0)}
+function updateCount(){document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0)}
+function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<article class="product"><div class="picture">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">Adicionar ao carrinho</button></article>`).join("")}
+function add(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();alert("Produto adicionado ao carrinho!")}
+function changeQty(id,delta){let item=cart.find(x=>x.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);save();renderCart()}
+function renderCart(){let box=document.getElementById("cartItems");if(!cart.length){box.innerHTML="<p class='muted'>Seu carrinho está vazio.</p>";document.getElementById("cartTotal").textContent="Total: R$ 0,00";return}let total=0;box.innerHTML=cart.map(c=>{let p=products.find(x=>x.id===c.id);total+=p.price*c.qty;return `<div class="item"><div><b>${p.name}</b><br><span class="muted">${money(p.price)} cada</span></div><div><button class="secondary" onclick="changeQty(${p.id},-1)">−</button> ${c.qty} <button class="secondary" onclick="changeQty(${p.id},1)">+</button></div></div>`}).join("");document.getElementById("cartTotal").textContent="Total: "+money(total)}
+function checkout(){if(!cart.length)return alert("Adicione algum produto ao carrinho.");let name=document.getElementById("customer").value.trim(),address=document.getElementById("address").value.trim();if(!name||!address)return alert("Preencha o nome e o endereço.");let total=cart.reduce((sum,c)=>sum+products.find(p=>p.id===c.id).price*c.qty,0);let order={id:"MEO"+Date.now(),name,address,notes:document.getElementById("notes").value,items:cart.map(c=>({...c})),total,status:"Pedido registrado",date:new Date().toLocaleString("pt-BR")};orders.unshift(order);cart=[];save();alert("Pedido registrado neste navegador!");show("orders")}
+function renderOrders(){let box=document.getElementById("orderList");if(!orders.length){box.innerHTML="<p class='muted'>Você ainda não tem pedidos.</p>";return}box.innerHTML=orders.map(o=>`<div class="panel"><span class="pill">${o.status}</span><h3>Pedido ${o.id}</h3><p class="muted">${o.date}</p><p><b>Entrega:</b> ${escapeHTML(o.name)}<br>${escapeHTML(o.address)}</p>${o.items.map(c=>`<p>${products.find(p=>p.id===c.id).name} × ${c.qty}</p>`).join("")}<div class="total">${money(o.total)}</div><button class="secondary" onclick="advance('${o.id}')">Atualizar status</button></div>`).join("")}
+function advance(id){let o=orders.find(x=>x.id===id);let states=["Pedido registrado","Em preparação","A caminho","Entregue"];o.status=states[(states.indexOf(o.status)+1)%states.length];save();renderOrders()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderProducts();updateCount();
 </script>
 </body>
 </html>
