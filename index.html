@@ -6,8 +6,62 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MEO STORE</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0812;color:white;font-family:Arial}header{padding:18px;background:#211033;border-bottom:1px solid #553078}.top,main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.logo{font-size:26px;font-weight:bold}.logo span{color:#c18aff}nav{display:flex;gap:7px;flex-wrap:wrap}button{background:#873de0;color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}.secondary{background:#30243e}main{padding:18px}.page{display:none}.active{display:block}.hero,.panel{background:#1b1328;border:1px solid #38234e;border-radius:15px;padding:20px;margin-bottom:17px}.hero{background:linear-gradient(120deg,#48216f,#171025)}input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #49345f;border-radius:9px;background:#15101e;color:white}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.filters button{background:#30243e}.filters .selected{background:#873de0}.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.product{background:#191322;border:1px solid #38234e;border-radius:13px;overflow:hidden}.product img{width:100%;height:155px;object-fit:cover}.info{padding:13px}.info h3{margin:0 0 8px;font-size:16px}.desc{font-size:12px;color:#bcaeca;min-height:40px}.price,.total{color:#c99aff;font-weight:bold;font-size:20px;margin:12px 0}.product button{width:100%}.item{padding:13px 0;border-bottom:1px solid #38234e;display:flex;justify-content:space-between;align-items:center;gap:10px}.item small{display:block;color:#bcaeca;margin-top:5px}.status{color:#d4aaff;font-weight:bold}.code{background:#0c0912;border:1px dashed #a56be0;padding:13px;border-radius:9px;overflow-wrap:anywhere;margin:12px 0}.notice{font-size:11px;color:#a99ab9;line-height:1.5}.empty{text-align:center;color:#aaa;padding:20px}footer{text-align:center;color:#776a88;padding:25px}
-@media(max-width:520px){nav{width:100%}nav button{flex:1;font-size:11px;padding:10px 5px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:115px}.info{padding:9px}.info h3{font-size:14px}.price{font-size:17px}}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0812;color:white;font-family:Arial}
+header{padding:18px;background:#211033;border-bottom:1px solid #553078}
+.top,main{max-width:1100px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:bold}
+.logo span{color:#c18aff}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#873de0;color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
+.secondary{background:#30243e}
+main{padding:18px}
+.page{display:none}
+.active{display:block}
+.hero,.panel{background:#1b1328;border:1px solid #38234e;border-radius:15px;padding:20px;margin-bottom:17px}
+.hero{background:linear-gradient(120deg,#48216f,#171025)}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #49345f;border-radius:9px;background:#15101e;color:white}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
+.filters button{background:#30243e}
+.filters .selected{background:#873de0}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.product{background:#191322;border:1px solid #38234e;border-radius:13px;overflow:hidden}
+.product img{width:100%;height:155px;object-fit:cover}
+.info{padding:13px}
+.info h3{margin:0 0 8px;font-size:16px}
+.desc{font-size:12px;color:#bcaeca;min-height:40px}
+.price,.total{color:#c99aff;font-weight:bold;font-size:20px;margin:12px 0}
+.product button{width:100%}
+.item{padding:13px 0;border-bottom:1px solid #38234e;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item small{display:block;color:#bcaeca;margin-top:5px}
+.status{color:#d4aaff;font-weight:bold}
+.code{background:#0c0912;border:1px dashed #a56be0;padding:13px;border-radius:9px;overflow-wrap:anywhere;margin:12px 0}
+.notice{font-size:11px;color:#a99ab9;line-height:1.5}
+.empty{text-align:center;color:#aaa;padding:20px}
+footer{text-align:center;color:#776a88;padding:25px}
+.track-box{background:#120d1b;border:1px solid #49345f;border-radius:12px;padding:15px;margin:15px 0}
+.track-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.track-step{display:flex;gap:12px;position:relative;padding:12px 0}
+.track-step:not(:last-child):before{content:"";position:absolute;left:10px;top:32px;bottom:-12px;width:2px;background:#49345f}
+.track-dot{width:21px;height:21px;min-width:21px;border-radius:50%;background:#49345f;border:4px solid #21152f;z-index:1}
+.track-step.done .track-dot{background:#a85aff}
+.track-step.current .track-dot{background:#43d69b;box-shadow:0 0 10px #43d69b}
+.track-text{flex:1}
+.track-text b{font-size:14px}
+.track-text small{display:block;color:#a99ab9;margin-top:5px;line-height:1.4}
+.track-tag{font-size:11px;background:#30243e;color:#d8b5ff;padding:5px 8px;border-radius:20px}
+.track-progress{height:7px;background:#30243e;border-radius:20px;overflow:hidden;margin:12px 0}
+.track-progress span{display:block;height:100%;background:linear-gradient(90deg,#873de0,#43d69b);transition:width .3s}
+@media(max-width:520px){
+ nav{width:100%}
+ nav button{flex:1;font-size:11px;padding:10px 5px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product img{height:115px}
+ .info{padding:9px}
+ .info h3{font-size:14px}
+ .price{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -49,20 +103,20 @@
 <label>Cidade</label><input id="city" placeholder="Sua cidade">
 <div class="total" id="checkoutTotal"></div>
 <button class="secondary" onclick="page('cart')">Voltar</button>
-<button onclick="createOrder()">Gerar pedido e Pix de teste</button>
-<p class="notice">O código é exclusivo desta simulação e não é um Pix bancário válido.</p>
+<button onclick="createOrder()">Gerar pedido</button>
+<p class="notice">O código gerado é local e serve apenas para conectar esta loja ao NEXTA BANK. Não é um Pix bancário válido e não movimenta dinheiro real.</p>
 </div>
 </section>
 
 <section id="payment" class="page">
-<div class="panel"><h2>Pagamento Pix</h2>
+<div class="panel"><h2>Pagamento</h2>
 <p>Pedido: <strong id="paymentOrder"></strong></p>
 <div class="total" id="paymentTotal"></div>
-<p>Código de pagamento de teste:</p>
+<p>Código de pagamento:</p>
 <div class="code" id="pixCode"></div>
 <button onclick="copyPix()">Copiar código</button>
 <button class="secondary" onclick="location.href='nexta-bank.html'">Abrir NEXTA BANK</button>
-<p class="notice">No NEXTA BANK, selecione Pix Copia e Cola e cole o código para atualizar o pedido nesta simulação.</p>
+<p class="notice">O código é local. A confirmação no NEXTA BANK não realiza uma transferência bancária real.</p>
 </div>
 </section>
 
@@ -71,40 +125,106 @@
 </section>
 
 <section id="details" class="page">
-<div class="panel"><h2>Detalhes do pedido</h2><div id="detailsContent"></div><button class="secondary" onclick="page('orders')">Voltar</button></div>
+<div class="panel">
+<h2>Detalhes do pedido</h2>
+<div id="detailsContent"></div>
+<button class="secondary" onclick="page('orders')">Voltar</button>
+</div>
 </section>
 </main>
 <footer>MEO STORE</footer>
 
 <script>
 const products=[
-{id:1,name:"PlayStation 2 completo",price:450,cat:"Games",img:"https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=800&q=80",desc:"USADO — 2 memory cards, OPL, conversor HDMI, cabos, 3 pen drives, controle, hub USB e adaptador."},
-{id:2,name:"Gamepad X3",price:50,cat:"Games",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=800&q=80",desc:"USADO — controle gamepad com suporte e 4 modos."},
-{id:3,name:"REDMI 15C",price:1000,cat:"Celulares",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",desc:"USADO — 256 GB, 4 GB RAM + expansão, 4G."},
-{id:4,name:"Fone M90 Pro",price:25,cat:"Acessórios",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",desc:"USADO — fone Bluetooth com marcas de uso."},
-{id:5,name:"Notebook Multilaser Ultra",price:2349,cat:"Informática",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",desc:"256 GB, 8 GB RAM, slot disponível e SSD NVMe."},
-{id:6,name:"Sapato masculino nº 39",price:60,cat:"Outros",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",desc:"Sapato masculino, numeração 39."},
-{id:7,name:"Notebook Gamer",price:3499.90,cat:"Informática",img:"https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80",desc:"Notebook gamer."},
-{id:8,name:"Controle sem fio",price:129.90,cat:"Games",img:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=800&q=80",desc:"Controle sem fio para jogos."},
-{id:9,name:"Headset Gamer",price:159.90,cat:"Acessórios",img:"https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80",desc:"Headset gamer."},
-{id:10,name:"Teclado RGB",price:189.90,cat:"Informática",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",desc:"Teclado RGB para computador."},
-{id:11,name:"Mouse Gamer",price:89.90,cat:"Informática",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",desc:"Mouse gamer."},
-{id:12,name:"Caixa Bluetooth",price:119.90,cat:"Acessórios",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",desc:"Caixa de som Bluetooth portátil."}
+{id:1,name:"PlayStation 2 completo",price:450,cat:"Games",origin:"Belo Horizonte - MG",img:"https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=800&q=80",desc:"USADO — 2 memory cards, OPL, conversor HDMI, cabos, 3 pen drives, controle, hub USB e adaptador."},
+{id:2,name:"Gamepad X3",price:50,cat:"Games",origin:"Santa Rita do Sapucaí - MG",img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=800&q=80",desc:"USADO — controle gamepad com suporte e 4 modos."},
+{id:3,name:"REDMI 15C",price:1000,cat:"Celulares",origin:"Guarulhos - SP",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",desc:"USADO — 256 GB, 4 GB RAM + expansão, 4G."},
+{id:4,name:"Fone M90 Pro",price:25,cat:"Acessórios",origin:"São Paulo - SP",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",desc:"USADO — fone Bluetooth com marcas de uso."},
+{id:5,name:"Notebook Multilaser Ultra",price:2349,cat:"Informática",origin:"Extrema - MG",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",desc:"256 GB, 8 GB RAM, slot disponível e SSD NVMe."},
+{id:6,name:"Sapato masculino nº 39",price:60,cat:"Outros",origin:"Nova Serrana - MG",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",desc:"Sapato masculino, numeração 39."},
+{id:7,name:"Notebook Gamer",price:3499.90,cat:"Informática",origin:"Guarulhos - SP",img:"https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80",desc:"Notebook gamer."},
+{id:8,name:"Controle sem fio",price:129.90,cat:"Games",origin:"São Paulo - SP",img:"https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=800&q=80",desc:"Controle sem fio para jogos."},
+{id:9,name:"Headset Gamer",price:159.90,cat:"Acessórios",origin:"Santa Rita do Sapucaí - MG",img:"https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80",desc:"Headset gamer."},
+{id:10,name:"Teclado RGB",price:189.90,cat:"Informática",origin:"São Paulo - SP",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80",desc:"Teclado RGB para computador."},
+{id:11,name:"Mouse Gamer",price:89.90,cat:"Informática",origin:"Guarulhos - SP",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80",desc:"Mouse gamer."},
+{id:12,name:"Caixa Bluetooth",price:119.90,cat:"Acessórios",origin:"Santa Rita do Sapucaí - MG",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",desc:"Caixa de som Bluetooth portátil."}
+];
+
+const routeTemplates={
+"Belo Horizonte - MG":[
+"Belo Horizonte - MG",
+"Sete Lagoas - MG",
+"Curvelo - MG",
+"Montes Claros - MG",
+"Coração de Jesus - MG",
+"São João do Pacuí - MG"
+],
+"Santa Rita do Sapucaí - MG":[
+"Santa Rita do Sapucaí - MG",
+"Pouso Alegre - MG",
+"Contagem - MG",
+"Montes Claros - MG",
+"Coração de Jesus - MG",
+"São João do Pacuí - MG"
+],
+"Guarulhos - SP":[
+"Guarulhos - SP",
+"Atibaia - SP",
+"Extrema - MG",
+"Contagem - MG",
+"Montes Claros - MG",
+"São João do Pacuí - MG"
+],
+"São Paulo - SP":[
+"São Paulo - SP",
+"Jundiaí - SP",
+"Extrema - MG",
+"Contagem - MG",
+"Montes Claros - MG",
+"São João do Pacuí - MG"
+],
+"Extrema - MG":[
+"Extrema - MG",
+"Contagem - MG",
+"Sete Lagoas - MG",
+"Curvelo - MG",
+"Montes Claros - MG",
+"São João do Pacuí - MG"
+],
+"Nova Serrana - MG":[
+"Nova Serrana - MG",
+"Divinópolis - MG",
+"Sete Lagoas - MG",
+"Curvelo - MG",
+"Montes Claros - MG",
+"São João do Pacuí - MG"
+]
+};
+
+const routeDescriptions=[
+"Pedido registrado no sistema local.",
+"Etapa ilustrativa de saída da cidade de origem.",
+"Etapa ilustrativa em centro de distribuição regional.",
+"Percurso ilustrativo seguindo para o norte de Minas Gerais.",
+"Etapa ilustrativa na região de destino.",
+"Chegada ilustrativa à cidade informada no pedido.",
+"Etapa final ilustrativa de entrega."
 ];
 
 let category="Todos";
 let cart=[];
 let orders=[];
+let currentOrder=null;
+
 try{cart=JSON.parse(localStorage.getItem("meo_cart")||"[]");if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 try{orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");if(!Array.isArray(orders))orders=[];}catch(e){orders=[];}
 
-// Compatibilidade com pedidos antigos: o banco procura o campo pixCode.
 let migrated=false;
 orders=orders.map(o=>{
  if(!o.pixCode&&o.code){migrated=true;return {...o,pixCode:o.code};}
  return o;
 });
-let currentOrder=null;
+
 const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
 function save(){
@@ -129,7 +249,15 @@ function filterButtons(btn){
 function renderProducts(){
  let q=document.getElementById("search").value.toLowerCase();
  let list=products.filter(p=>(category==="Todos"||p.cat===category)&&(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q));
- document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="info"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price">${money(p.price)}</div><button onclick="add(${p.id})">Adicionar ao carrinho</button></div></article>`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+ <img src="${p.img}" alt="${p.name}" loading="lazy">
+ <div class="info">
+ <h3>${p.name}</h3>
+ <div class="desc">${p.desc}</div>
+ <div class="price">${money(p.price)}</div>
+ <button onclick="add(${p.id})">Adicionar ao carrinho</button>
+ </div></article>`).join(""):'<div class="empty">Nenhum produto encontrado.</div>';
 }
 
 function add(id){
@@ -174,24 +302,23 @@ function createOrder(){
 
  if(!name||!phone||!address||!city){alert("Preencha todos os campos.");return;}
 
+ // Prefixo preservado para compatibilidade com o NEXTA BANK.
  let id="ME0-"+Date.now();
  let code="NEXTA-TESTE-"+id+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
 
  let order={
-  id,
-  name,
-  phone,
-  address,
-  city,
+  id,name,phone,address,city,
   items:cart.map(i=>{
    let p=products.find(x=>x.id===i.id);
-   return {name:p.name,price:p.price,qty:i.qty};
+   return {name:p.name,price:p.price,qty:i.qty,productId:p.id,origin:p.origin};
   }),
   total:total(),
   code,
   pixCode:code,
+  origin:products.find(p=>p.id===cart[0].id).origin,
   status:"Aguardando pagamento",
-  date:new Date().toLocaleString("pt-BR")
+  date:new Date().toLocaleString("pt-BR"),
+  trackingStartedAt:null
  };
 
  orders.unshift(order);
@@ -231,7 +358,105 @@ function fallbackCopy(t){
  alert("Código copiado!");
 }
 
+function getStartTime(o){
+ if(o.trackingStartedAt)return Number(o.trackingStartedAt);
+ if(o.paidAt){
+  let t=typeof o.paidAt==="number"?o.paidAt:Date.parse(o.paidAt);
+  if(Number.isFinite(t))return t;
+ }
+ return null;
+}
+
+function getRoute(o){
+ let origin=o.origin||(o.items&&o.items[0]&&o.items[0].origin)||"Belo Horizonte - MG";
+ return routeTemplates[origin]||routeTemplates["Belo Horizonte - MG"];
+}
+
+function trackingState(o){
+ let start=getStartTime(o);
+ if(!start)return {started:false,index:-1,percent:0,label:o.status||"Aguardando pagamento"};
+ let elapsed=Math.max(0,Date.now()-start);
+ let index=Math.min(6,Math.floor(elapsed/120000));
+ let percent=Math.min(100,Math.round(index/6*100));
+ let labels=[
+ "Pagamento confirmado",
+ "Percurso iniciado (ilustrativo)",
+ "Em deslocamento (ilustrativo)",
+ "Em transferência (ilustrativo)",
+ "Na região de destino (ilustrativo)",
+ "Chegada à cidade de destino (ilustrativa)",
+ "Entrega concluída (simulação local)"
+ ];
+ return {started:true,index,percent,label:labels[index],elapsed};
+}
+
+function syncTracking(){
+ let changed=false;
+ orders.forEach(o=>{
+  if(o.status==="Pagamento confirmado"&&!o.trackingStartedAt){
+   o.trackingStartedAt=Date.now();
+   changed=true;
+  }
+  if(o.trackingStartedAt){
+   let state=trackingState(o);
+   if(o.status!==state.label){
+    o.status=state.label;
+    changed=true;
+   }
+  }
+ });
+ if(changed)save();
+}
+
+function renderTracking(o){
+ syncTracking();
+ let state=trackingState(o);
+ let route=getRoute(o);
+ let html=`
+ <div class="track-box">
+  <div class="track-head">
+   <b>🚚 Acompanhamento do pedido</b>
+   <span class="track-tag">Percurso ilustrativo</span>
+  </div>
+  <p class="status">${state.started?state.label:"Aguardando confirmação do pagamento"}</p>
+  <p class="notice">Este acompanhamento é uma visualização local. Não está conectado a uma transportadora, não confirma despacho físico e não comprova entrega.</p>
+  <div class="track-progress"><span style="width:${state.percent}%"></span></div>
+  <p class="notice">${state.started?`Progresso ilustrativo: ${state.percent}% · Atualização de etapa a cada 2 minutos.`:"O percurso começa após a confirmação local do pedido no NEXTA BANK."}</p>
+  <h3>Histórico de percurso</h3>
+ `;
+ const start=state.started?getStartTime(o):null;
+ const steps=[
+  {city:o.origin||route[0],title:"Origem prevista",desc:"Cidade de origem sugerida para o percurso."},
+  {city:route[1],title:"Centro regional",desc:routeDescriptions[2]},
+  {city:route[2],title:"Transferência",desc:routeDescriptions[3]},
+  {city:route[3],title:"Centro de distribuição",desc:routeDescriptions[3]},
+  {city:route[4],title:"Região de destino",desc:routeDescriptions[4]},
+  {city:route[5],title:"Cidade de destino",desc:routeDescriptions[5]},
+  {city:o.city+" - etapa final",title:"Entrega ao destinatário",desc:"Etapa final ilustrativa para "+(o.name||"destinatário")+"."}
+ ];
+ steps.forEach((s,i)=>{
+  let done=state.started&&i<=state.index;
+  let current=state.started&&i===state.index;
+  let time="";
+  if(start&&i<=state.index){
+   time=new Date(start+i*120000).toLocaleString("pt-BR");
+  }
+  html+=`
+  <div class="track-step ${done?"done":""} ${current?"current":""}">
+   <div class="track-dot"></div>
+   <div class="track-text">
+    <b>${s.title}</b>
+    <small>${s.city}</small>
+    <small>${done?(time||"Etapa registrada localmente"):s.desc}</small>
+   </div>
+  </div>`;
+ });
+ html+=`</div>`;
+ return html;
+}
+
 function renderOrders(){
+ syncTracking();
  document.getElementById("ordersList").innerHTML=orders.length?orders.map(o=>`
   <div class="item">
    <div><b>${o.id}</b><small>${o.date} · ${money(o.total)}</small><small class="status">${o.status}</small></div>
@@ -243,35 +468,77 @@ function renderOrders(){
 function details(id){
  let o=orders.find(x=>x.id===id);
  if(!o)return;
+ currentOrder=o;
  document.getElementById("detailsContent").innerHTML=`
   <p><b>${o.id}</b></p>
   <p class="status">Status: ${o.status}</p>
-  <p>Data: ${o.date}</p>
+  <p>Data do pedido: ${o.date}</p>
   <h3>Produtos</h3>
-  ${o.items.map(i=>`<div class="item">${i.name} × ${i.qty}<b>${money(i.price*i.qty)}</b></div>`).join("")}
+  ${o.items.map(i=>`<div class="item"><span>${i.name} × ${i.qty}</span><b>${money(i.price*i.qty)}</b></div>`).join("")}
   <div class="total">Total: ${money(o.total)}</div>
-  <h3>Entrega</h3>
-  <p>${o.name}</p><p>${o.phone}</p><p>${o.address}, ${o.city}</p>
-  <div class="code">${o.pixCode||o.code}</div>
+  <h3>Entrega informada</h3>
+  <p>${o.name}</p><p>${o.phone}</p>
+  <p>${o.address}</p>
+  <p>${o.city}</p>
+  ${renderTracking(o)}
  `;
  page("details");
 }
 
 function refreshOrders(){
  try{
-  let latest=JSON.parse(localStorage.getItem("meo_orders")||"[]");
-  if(Array.isArray(latest))orders=latest;
+  const saved=JSON.parse(localStorage.getItem("meo_orders")||"[]");
+  if(Array.isArray(saved)){
+   orders=saved.map(o=>{
+    if(!o.pixCode&&o.code)return {...o,pixCode:o.code};
+    return o;
+   });
+  }
  }catch(e){}
- if(document.getElementById("orders").classList.contains("active"))renderOrders();
+ syncTracking();
+
+ const active=document.querySelector(".page.active");
+ if(active&&active.id==="orders")renderOrders();
+
+ if(active&&active.id==="details"&&currentOrder){
+  const updated=orders.find(o=>o.id===currentOrder.id);
+  if(updated){
+   currentOrder=updated;
+   document.getElementById("detailsContent").innerHTML=`
+    <p><b>${updated.id}</b></p>
+    <p class="status">Status: ${updated.status}</p>
+    <p>Data do pedido: ${updated.date}</p>
+    <h3>Produtos</h3>
+    ${updated.items.map(i=>`
+     <div class="item">
+      <span>${i.name} × ${i.qty}</span>
+      <b>${money(i.price*i.qty)}</b>
+     </div>
+    `).join("")}
+    <div class="total">Total: ${money(updated.total)}</div>
+    <h3>Entrega informada</h3>
+    <p>${updated.name}</p>
+    <p>${updated.phone}</p>
+    <p>${updated.address}</p>
+    <p>${updated.city}</p>
+    ${renderTracking(updated)}
+   `;
+  }
+ }
 }
 
-window.addEventListener("storage",refreshOrders);
-window.addEventListener("focus",refreshOrders);
+window.addEventListener("storage",event=>{
+ if(event.key==="meo_orders"||event.key==="nexta_pending_order"){
+  refreshOrders();
+ }
+});
 
 renderProducts();
-renderCart();
-renderOrders();
 updateCount();
+renderOrders();
+refreshOrders();
+
+setInterval(refreshOrders,15000);
 </script>
 </body>
 </html>
