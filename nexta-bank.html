@@ -46,6 +46,58 @@ button.full{width:100%}
 footer{text-align:center;color:#756786;font-size:11px;padding:20px}
 hr{border:0;border-top:1px solid #302044;margin:20px 0}
 @media(max-width:380px){.balance{font-size:27px}}
+
+.receipt-paper{
+ background:#fff;color:#21172d;border-radius:16px;
+ padding:22px 18px;margin:15px 0;
+ box-shadow:0 8px 25px #0003;
+}
+.receipt-brand{text-align:center;font-size:23px;font-weight:900;letter-spacing:1px}
+.receipt-brand span{color:#873de0}
+.receipt-caption{text-align:center;font-size:10px;color:#777;margin-top:5px;letter-spacing:1px}
+.receipt-status{
+ background:#f0e8fa;color:#6330a0;text-align:center;
+ padding:10px;border-radius:9px;margin:20px 0 14px;
+ font-size:12px;font-weight:bold;
+}
+.receipt-check{
+ width:48px;height:48px;border-radius:50%;
+ background:#eee5fa;color:#793bc2;
+ display:flex;align-items:center;justify-content:center;
+ font-size:26px;margin:0 auto 10px;
+}
+.receipt-amount{text-align:center;font-size:32px;font-weight:900;margin:8px 0 5px}
+.receipt-label{text-align:center;font-size:11px;color:#888}
+.receipt-divider{border-top:1px dashed #ccc;margin:19px 0}
+.receipt-row{
+ display:flex;justify-content:space-between;gap:12px;
+ margin:14px 0;font-size:12px;line-height:1.5;
+}
+.receipt-row span:first-child{color:#777;flex:1}
+.receipt-row strong{color:#21172d;text-align:right;flex:1;overflow-wrap:anywhere}
+.receipt-section-title{
+ color:#7542a8;font-size:11px;font-weight:bold;
+ text-transform:uppercase;letter-spacing:.7px;margin-bottom:13px;
+}
+.receipt-id{font-size:10px;color:#777;text-align:center;overflow-wrap:anywhere}
+.receipt-warning{
+ background:#f4eff9;border-radius:9px;padding:12px;
+ color:#654b7d;font-size:10px;line-height:1.5;text-align:center;
+ margin-top:18px;
+}
+.receipt-actions{display:grid;gap:10px;margin-top:15px}
+.store-check{
+ width:76px;height:76px;border-radius:50%;
+ background:#183b2c;color:#65e69b;
+ display:flex;align-items:center;justify-content:center;
+ font-size:42px;margin:15px auto;
+}
+.store-confirm{text-align:center;padding:15px 5px}
+.store-confirm h2{margin-bottom:10px}
+.store-order{
+ background:#21172f;border:1px solid #493264;
+ border-radius:13px;padding:16px;margin:18px 0;text-align:left;
+}
 </style>
 </head>
 <body>
@@ -173,9 +225,49 @@ hr{border:0;border-top:1px solid #302044;margin:20px 0}
 <section id="receipt" class="page">
  <button class="back" onclick="showPage('home')">← Voltar</button>
  <div class="card">
-  <h2>Movimentação registrada</h2>
+  <h2 style="text-align:center">Resumo da movimentação</h2>
   <div id="receiptContent"></div>
-  <button class="full" onclick="showPage('home')">Voltar ao início</button>
+  <div class="receipt-actions">
+   <button id="storeNextButton" class="full" style="display:none" onclick="showStoreConfirmation()">Continuar para MEO STORE</button>
+   <button class="full secondary" onclick="showPage('home')">Voltar ao início</button>
+   <button class="full secondary" onclick="showPage('history')">Ver extrato</button>
+  </div>
+ </div>
+</section>
+
+<section id="storeConfirmation" class="page">
+ <button class="back" onclick="showPage('receipt')">← Voltar ao recibo</button>
+ <div class="card store-confirm">
+  <div class="store-check">✓</div>
+  <h2>Pedido atualizado!</h2>
+  <p class="green"><strong>Confirmação de pagamento de teste</strong></p>
+  <p class="muted">A MEO STORE recebeu a atualização local do pedido.</p>
+
+  <div class="store-order">
+   <div class="receipt-row">
+    <span>Loja</span>
+    <strong>MEO STORE</strong>
+   </div>
+   <div class="receipt-row">
+    <span>Pedido</span>
+    <strong id="storeOrderId">-</strong>
+   </div>
+   <div class="receipt-row">
+    <span>Valor</span>
+    <strong id="storeOrderAmount">-</strong>
+   </div>
+   <div class="receipt-row">
+    <span>Status</span>
+    <strong class="green">Pagamento confirmado</strong>
+   </div>
+   <div class="receipt-row">
+    <span>Data</span>
+    <strong id="storeOrderDate">-</strong>
+   </div>
+  </div>
+
+  <p class="notice">Esta confirmação é local e não representa uma transferência Pix real.</p>
+  <button class="full" onclick="backToStore()">Voltar para a MEO STORE</button>
  </div>
 </section>
 
@@ -209,6 +301,8 @@ try{
 
 let selectedRecipient=null;
 let selectedEntry=null;
+let selectedStoreOrder=null;
+let lastStoreOrder=null;
 let hidden=false;
 
 function money(v){
@@ -260,10 +354,20 @@ function updatePlaceholder(){
  document.getElementById("transferFields").style.display="none";
  selectedRecipient=null;
  selectedEntry=null;
+ selectedStoreOrder=null;
 }
 
 function normalize(value){
  return String(value).trim().toLocaleLowerCase("pt-BR").replace(/\s/g,"");
+}
+
+function getStoreOrders(){
+ try{
+  const orders=JSON.parse(localStorage.getItem("meo_orders")||"[]");
+  return Array.isArray(orders)?orders:[];
+ }catch(e){
+  return [];
+ }
 }
 
 function consultRecipient(){
@@ -274,6 +378,7 @@ function consultRecipient(){
 
  selectedRecipient=null;
  selectedEntry=null;
+ selectedStoreOrder=null;
  fields.style.display="none";
  document.getElementById("transferMessage").style.display="none";
  result.style.display="block";
@@ -282,6 +387,40 @@ function consultRecipient(){
   result.innerHTML='<span class="red">Preencha o campo para consultar.</span>';
   return;
  }
+
+ // Reconhece código de pedido da MEO STORE
+ if(type==="Pix Copia e Cola" && value.startsWith("NEXTA-TESTE-ME0-")){
+  const orders=getStoreOrders();
+  const order=orders.find(o=>o.pixCode===value);
+
+  if(!order){
+   result.innerHTML='<span class="red">Pedido não encontrado neste navegador.</span>';
+   return;
+  }
+
+  if(order.status==="Pagamento confirmado"){
+   result.innerHTML='<span class="green">Este pedido já consta como confirmado.</span>';
+   return;
+  }
+
+  selectedStoreOrder=order;
+
+  result.innerHTML=`
+   <strong class="green">✓ Pedido da MEO STORE localizado</strong>
+   <p><span class="muted">Loja</span><br><strong>MEO STORE</strong></p>
+   <p><span class="muted">Número do pedido</span><br><strong>${safe(order.id||"-")}</strong></p>
+   <p><span class="muted">Valor do pedido</span><br><strong>${money(order.total||0)}</strong></p>
+   <p class="notice">Código de pedido reconhecido para confirmação local de teste.</p>
+  `;
+
+  fields.style.display="block";
+  document.getElementById("amount").value=Number(order.total||0).toFixed(2);
+  document.getElementById("amount").readOnly=true;
+  document.getElementById("description").value="Pedido MEO STORE";
+  return;
+ }
+
+ document.getElementById("amount").readOnly=false;
 
  let found=null;
  let entry=null;
@@ -322,6 +461,93 @@ function continueTransfer(){
 
  message.style.display="block";
 
+ // Fluxo especial do pedido da MEO STORE
+ if(selectedStoreOrder){
+  if(!Number.isFinite(amount)||amount<=0){
+   message.innerHTML='<span class="red">Valor inválido.</span>';
+   return;
+  }
+
+  if(!confirm("Registrar a confirmação local de teste do pedido da MEO STORE?"))return;
+
+  const orders=getStoreOrders();
+  const index=orders.findIndex(o=>o.id===selectedStoreOrder.id && o.pixCode===selectedStoreOrder.pixCode);
+
+  if(index===-1){
+   message.innerHTML='<span class="red">Não foi possível localizar o pedido novamente.</span>';
+   return;
+  }
+
+  if(orders[index].status==="Pagamento confirmado"){
+   message.innerHTML='<span class="red">Este pedido já foi confirmado.</span>';
+   return;
+  }
+
+  const now=new Date();
+  const order=orders[index];
+
+  order.status="Pagamento confirmado";
+  order.paidAt=now.toISOString();
+  order.transactionId="NEXTA-TESTE-"+now.getTime();
+
+  localStorage.setItem("meo_orders",JSON.stringify(orders));
+
+  lastStoreOrder=order;
+
+  const item={
+   name:"MEO STORE",
+   institution:"MEO STORE",
+   keyType:"Código de pedido",
+   key:"Código local de teste",
+   amount:Number(order.total||0),
+   description:"Pedido "+(order.id||""),
+   date:now.toLocaleString("pt-BR"),
+   type:"Registro de teste",
+   transactionId:order.transactionId
+  };
+
+  document.getElementById("receiptContent").innerHTML=`
+   <div class="receipt-paper">
+    <div class="receipt-brand">NEXTA <span>BANK</span></div>
+    <div class="receipt-caption">REGISTRO DE MOVIMENTAÇÃO LOCAL</div>
+    <div class="receipt-divider"></div>
+    <div class="receipt-check">✓</div>
+    <div class="receipt-status">CONFIRMAÇÃO DE TESTE REGISTRADA</div>
+    <div class="receipt-amount">${money(item.amount)}</div>
+    <div class="receipt-label">Valor do pedido</div>
+    <div class="receipt-divider"></div>
+    <div class="receipt-section-title">Dados do pedido</div>
+    <div class="receipt-row"><span>Loja</span><strong>MEO STORE</strong></div>
+    <div class="receipt-row"><span>Número do pedido</span><strong>${safe(order.id||"-")}</strong></div>
+    <div class="receipt-row"><span>Descrição</span><strong>${safe(item.description)}</strong></div>
+    <div class="receipt-row"><span>Data e horário</span><strong>${safe(item.date)}</strong></div>
+    <div class="receipt-divider"></div>
+    <div class="receipt-id">
+     IDENTIFICADOR DO REGISTRO<br>
+     <strong>${safe(item.transactionId)}</strong>
+    </div>
+    <div class="receipt-warning">
+     Registro local de teste. Não representa uma transferência Pix real
+     nem comprova envio ou recebimento de dinheiro.
+    </div>
+   </div>
+  `;
+
+  document.getElementById("storeNextButton").style.display="block";
+
+  document.getElementById("recipientKey").value="";
+  document.getElementById("amount").value="";
+  document.getElementById("amount").readOnly=false;
+  document.getElementById("description").value="";
+  document.getElementById("recipientResult").style.display="none";
+  document.getElementById("transferFields").style.display="none";
+  selectedStoreOrder=null;
+
+  showPage("receipt");
+  return;
+ }
+
+ // Fluxo normal do banco
  if(!selectedRecipient||!selectedEntry){
   message.innerHTML='<span class="red">Consulte um destinatário primeiro.</span>';
   return;
@@ -341,6 +567,8 @@ function continueTransfer(){
 
  balance=Math.round((balance-amount)*100)/100;
 
+ const now=new Date();
+
  const item={
   name:selectedRecipient.name,
   institution:selectedRecipient.institution,
@@ -348,70 +576,141 @@ function continueTransfer(){
   key:selectedEntry.value,
   amount,
   description:description||"Movimentação",
-  date:new Date().toLocaleString("pt-BR"),
-  type:"Saída"
+  date:now.toLocaleString("pt-BR"),
+  type:"Saída",
+  transactionId:"NEXTA-LOCAL-"+now.getTime()
  };
 
  transactions.unshift(item);
  save();
 
  document.getElementById("receiptContent").innerHTML=`
-  <p class="green"><strong>Movimentação registrada!</strong></p>
-  <p><span class="muted">Destinatário</span><br>${safe(item.name)}</p>
-  <p><span class="muted">Instituição</span><br>${safe(item.institution)}</p>
-  <p><span class="muted">Tipo de identificação</span><br>${safe(item.keyType)}</p>
-  <p><span class="muted">Chave informada</span><br>${safe(item.key)}</p>
-  <p><span class="muted">Valor</span><br><strong>${money(item.amount)}</strong></p>
-  <p><span class="muted">Descrição</span><br>${safe(item.description)}</p>
-  <p><span class="muted">Data</span><br>${safe(item.date)}</p>
-  <p class="notice">Registro local — não é comprovante Pix.</p>
+  <div class="receipt-paper">
+      <div class="receipt-brand">NEXTA <span>BANK</span></div>
+   <div class="receipt-caption">REGISTRO DE MOVIMENTAÇÃO LOCAL</div>
+   <div class="receipt-divider"></div>
+   <div class="receipt-check">✓</div>
+   <div class="receipt-status">MOVIMENTAÇÃO LOCAL REGISTRADA</div>
+   <div class="receipt-amount">${money(item.amount)}</div>
+   <div class="receipt-label">Valor registrado</div>
+   <div class="receipt-divider"></div>
+   <div class="receipt-section-title">Dados do destinatário</div>
+   <div class="receipt-row"><span>Nome</span><strong>${safe(item.name)}</strong></div>
+   <div class="receipt-row"><span>Instituição</span><strong>${safe(item.institution)}</strong></div>
+   <div class="receipt-row"><span>Tipo de identificação</span><strong>${safe(item.keyType)}</strong></div>
+   <div class="receipt-row"><span>Identificação</span><strong>${safe(item.key)}</strong></div>
+   <div class="receipt-row"><span>Descrição</span><strong>${safe(item.description)}</strong></div>
+   <div class="receipt-row"><span>Data e horário</span><strong>${safe(item.date)}</strong></div>
+   <div class="receipt-divider"></div>
+   <div class="receipt-id">
+    IDENTIFICADOR DO REGISTRO<br>
+    <strong>${safe(item.transactionId)}</strong>
+   </div>
+   <div class="receipt-warning">
+    Registro local deste site. Não representa uma transferência Pix real.
+   </div>
+  </div>
  `;
+
+ document.getElementById("storeNextButton").style.display="none";
 
  document.getElementById("recipientKey").value="";
  document.getElementById("amount").value="";
+ document.getElementById("amount").readOnly=false;
  document.getElementById("description").value="";
  document.getElementById("recipientResult").style.display="none";
  document.getElementById("transferFields").style.display="none";
+
  selectedRecipient=null;
  selectedEntry=null;
 
  showPage("receipt");
 }
 
-function changeBalance(type){
+function showStoreConfirmation(){
+ if(!lastStoreOrder){
+  showPage("home");
+  return;
+ }
+
+ document.getElementById("storeOrderId").textContent=lastStoreOrder.id||"-";
+ document.getElementById("storeOrderAmount").textContent=money(lastStoreOrder.total||0);
+ document.getElementById("storeOrderDate").textContent=
+  lastStoreOrder.paidAt
+   ?new Date(lastStoreOrder.paidAt).toLocaleString("pt-BR")
+   :"-";
+
+ showPage("storeConfirmation");
+}
+
+function backToStore(){
+ location.href="index.html";
+}
+
+function changeBalance(action){
  const input=document.getElementById("manageAmount");
  const message=document.getElementById("manageMessage");
- const amount=Number(input.value);
+ const value=Number(input.value);
 
  message.style.display="block";
 
- if(!Number.isFinite(amount)||amount<=0){
+ if(!Number.isFinite(value)||value<=0){
   message.innerHTML='<span class="red">Digite um valor válido.</span>';
   return;
  }
 
- if(type==="remove"&&amount>balance){
-  message.innerHTML='<span class="red">Saldo insuficiente!</span>';
+ if(action==="remove"&&value>balance){
+  message.innerHTML='<span class="red">Saldo insuficiente.</span>';
   return;
  }
 
- if(!confirm("Confirmar alteração do saldo local?"))return;
+ if(!confirm("Confirmar alteração local de "+money(value)+"?"))return;
 
- balance=type==="add"?balance+amount:balance-amount;
- balance=Math.round(balance*100)/100;
+ if(action==="add"){
+  balance=Math.round((balance+value)*100)/100;
+ }else{
+  balance=Math.round((balance-value)*100)/100;
+ }
 
- transactions.unshift({
-  name:type==="add"?"Crédito local":"Retirada local",
-  amount,
-  description:type==="add"?"Crédito local":"Retirada local",
+ const item={
+  name:action==="add"?"Crédito local":"Retirada local",
+  institution:"NEXTA BANK",
+  keyType:"Gerenciamento de saldo",
+  key:"Registro interno",
+  amount:value,
+  description:action==="add"?"Crédito adicionado localmente":"Saldo retirado localmente",
   date:new Date().toLocaleString("pt-BR"),
-  type:type==="add"?"Entrada":"Saída"
- });
+  type:action==="add"?"Entrada":"Saída",
+  transactionId:"NEXTA-LOCAL-"+Date.now()
+ };
 
+ transactions.unshift(item);
  save();
- update();
+
  input.value="";
- message.innerHTML='<span class="green">Saldo local atualizado.</span>';
+ message.innerHTML='<span class="green">Alteração local registrada.</span>';
+ update();
+}
+
+function renderRecent(){
+ const box=document.getElementById("recent");
+
+ if(!transactions.length){
+  box.innerHTML='<p class="muted">Nenhuma movimentação registrada.</p>';
+  return;
+ }
+
+ box.innerHTML=transactions.slice(0,3).map(item=>`
+  <div class="transaction">
+   <div class="row">
+    <strong>${safe(item.name||"Movimentação")}</strong>
+    <strong class="${item.type==="Entrada"?"green":"red"}">
+     ${item.type==="Entrada"?"+":"-"}${money(item.amount||0)}
+    </strong>
+   </div>
+   <div class="muted">${safe(item.date||"")}</div>
+  </div>
+ `).join("");
 }
 
 function renderHistory(){
@@ -422,41 +721,22 @@ function renderHistory(){
   return;
  }
 
- box.innerHTML=transactions.map(t=>`
+ box.innerHTML=transactions.map(item=>`
   <div class="transaction">
    <div class="row">
-    <strong>${safe(t.name||t.description||"Movimentação")}</strong>
-    <strong class="${t.type==="Entrada"?"green":"red"}">${t.type==="Entrada"?"+":"-"}${money(t.amount)}</strong>
+    <strong>${safe(item.name||"Movimentação")}</strong>
+    <strong class="${item.type==="Entrada"?"green":"red"}">
+     ${item.type==="Entrada"?"+":"-"}${money(item.amount||0)}
+    </strong>
    </div>
-   <div class="muted">${safe(t.date||"")}</div>
-   <div class="muted">${safe(t.description||"")}</div>
-  </div>
- `).join("");
-}
-
-function renderRecent(){
- const box=document.getElementById("recent");
- if(!box)return;
-
- if(!transactions.length){
-  box.innerHTML='<p class="muted">Nenhuma movimentação recente.</p>';
-  return;
- }
-
- box.innerHTML=transactions.slice(0,3).map(t=>`
-  <div class="transaction row">
-   <div>
-    <strong>${safe(t.name||t.description||"Movimentação")}</strong>
-    <div class="muted">${safe(t.date||"")}</div>
-   </div>
-   <strong class="${t.type==="Entrada"?"green":"red"}">${t.type==="Entrada"?"+":"-"}${money(t.amount)}</strong>
+   <div class="muted">${safe(item.description||"")}</div>
+   <div class="muted">${safe(item.date||"")}</div>
+   <div class="muted">ID: ${safe(item.transactionId||"-")}</div>
   </div>
  `).join("");
 }
 
 update();
-renderHistory();
-updatePlaceholder();
 </script>
 </body>
 </html>
