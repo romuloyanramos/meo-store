@@ -7,233 +7,162 @@
 <title>NEXTA BANK</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#090711;
-  color:white;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-header{
-  padding:25px 20px;
-  background:linear-gradient(135deg,#25104d,#100b20);
-  border-bottom:1px solid #432477;
-}
+body{background:#090711;color:white;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:25px 20px;background:linear-gradient(135deg,#25104d,#100b20);border-bottom:1px solid #432477}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px}
 .logo span{color:#ad72ff}
 .subtitle{color:#aaa;font-size:12px;margin-top:5px}
 .container{max-width:650px;margin:auto;padding:20px}
-.balance{
-  background:linear-gradient(135deg,#7027cb,#32105d);
-  padding:25px;
-  border-radius:20px;
-  margin:15px 0 20px;
-  box-shadow:0 8px 30px #5c1ca544;
-}
+.balance{background:linear-gradient(135deg,#7027cb,#32105d);padding:25px;border-radius:20px;margin:15px 0 20px;box-shadow:0 8px 30px #5c1ca544}
 .balance small{color:#e1caff}
 .balance h1{font-size:34px;margin:12px 0}
-.balance button{
-  background:#ffffff20;
-  color:white;
-  border:1px solid #ffffff55;
-  padding:10px 15px;
-  border-radius:10px;
-  margin:5px 5px 0 0;
-}
+.balance button{background:#ffffff20;color:white;border:1px solid #ffffff55;padding:10px 15px;border-radius:10px;margin:5px 5px 0 0}
 .section-title{font-size:17px;margin:25px 0 12px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-.action{
-  background:#171323;
-  border:1px solid #33234b;
-  border-radius:15px;
-  padding:20px 12px;
-  color:white;
-  text-align:left;
-  cursor:pointer;
-}
-.action .symbol{font-size:25px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{background:#171323;border:1px solid #33234b;border-radius:15px;padding:20px 12px;color:white;text-align:left;cursor:pointer}
+.symbol{font-size:25px;margin-bottom:12px}
 .action strong{display:block;margin-bottom:5px}
 .action small{color:#aaa}
-.card{
-  background:#171323;
-  border:1px solid #33234b;
-  border-radius:16px;
-  padding:18px;
-  margin-top:12px;
-}
+.card{background:#171323;border:1px solid #33234b;border-radius:16px;padding:18px;margin-top:12px}
 button{cursor:pointer}
-input{
-  width:100%;
-  padding:13px;
-  margin:9px 0;
-  border-radius:10px;
-  border:1px solid #51416b;
-  background:#0d0a16;
-  color:white;
-}
-.primary{
-  background:#873de0;
-  color:white;
-  border:0;
-  border-radius:10px;
-  padding:13px;
-  width:100%;
-  font-weight:bold;
-  margin-top:8px;
-}
-.secondary{
-  background:#292037;
-  color:white;
-  border:1px solid #51416b;
-  padding:11px;
-  border-radius:10px;
-  margin-top:8px;
-}
+input{width:100%;padding:13px;margin:9px 0;border-radius:10px;border:1px solid #51416b;background:#0d0a16;color:white}
+.primary{background:#873de0;color:white;border:0;border-radius:10px;padding:13px;width:100%;font-weight:bold;margin-top:8px}
+.secondary{background:#292037;color:white;border:1px solid #51416b;padding:11px;border-radius:10px;margin-top:8px}
 .muted{color:#aaa;font-size:12px;line-height:1.6}
 .hidden{display:none}
-.item{
-  padding:13px 0;
-  border-bottom:1px solid #30253e;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-}
+.item{padding:13px 0;border-bottom:1px solid #30253e;display:flex;justify-content:space-between;gap:10px}
 footer{text-align:center;color:#777;padding:30px;font-size:11px}
-.tag{
-  display:inline-block;
-  color:#d8b5ff;
-  background:#52248b55;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:11px;
-  margin-top:10px;
-}
+.tag{display:inline-block;color:#d8b5ff;background:#52248b55;padding:5px 9px;border-radius:20px;font-size:11px;margin-top:10px}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">NEXTA <span>BANK</span></div>
-  <div class="subtitle">SEU ESPAÇO FINANCEIRO DIGITAL</div>
+<div class="logo">NEXTA <span>BANK</span></div>
+<div class="subtitle">SEU ESPAÇO FINANCEIRO DIGITAL</div>
 </header>
 
 <main class="container">
 
 <section id="home">
-  <div class="balance">
-    <small>SALDO DISPONÍVEL · DEMONSTRATIVO</small>
-    <h1 id="saldo">R$ 1.000,00</h1>
-    <button onclick="alterarSaldo(1)">+ Adicionar</button>
-    <button onclick="alterarSaldo(-1)">− Diminuir</button>
-    <div class="tag">CONTA DE SIMULAÇÃO</div>
-  </div>
+<div class="balance">
+<small>SALDO DISPONÍVEL · DEMONSTRATIVO</small>
+<h1 id="saldo">R$ 1.000,00</h1>
+<button onclick="alterarSaldo(1)">+ Adicionar</button>
+<button onclick="alterarSaldo(-1)">− Diminuir</button>
+<div class="tag">CONTA DE SIMULAÇÃO</div>
+</div>
 
-  <div class="section-title">Acesso rápido</div>
-  <div class="grid">
-    <button class="action" onclick="abrir('pix')">
-      <div class="symbol">⚡</div>
-      <strong>Área Pix</strong>
-      <small>Pix demonstrativo</small>
-    </button>
-    <button class="action" onclick="abrir('historico')">
-      <div class="symbol">📋</div>
-      <strong>Extrato</strong>
-      <small>Movimentações</small>
-    </button>
-    <button class="action" onclick="abrir('loja')">
-      <div class="symbol">🛍️</div>
-      <strong>MEO STORE</strong>
-      <small>Acessar minha loja</small>
-    </button>
-    <button class="action" onclick="abrir('perfil')">
-      <div class="symbol">👤</div>
-      <strong>Minha conta</strong>
-      <small>Informações</small>
-    </button>
-  </div>
+<div class="section-title">Acesso rápido</div>
+<div class="grid">
+<button class="action" onclick="abrir('pix')"><div class="symbol">⚡</div><strong>Área Pix</strong><small>Pix demonstrativo</small></button>
+<button class="action" onclick="abrir('historico')"><div class="symbol">📋</div><strong>Extrato</strong><small>Movimentações</small></button>
+<button class="action" onclick="abrir('loja')"><div class="symbol">🛍️</div><strong>MEO STORE</strong><small>Acessar minha loja</small></button>
+<button class="action" onclick="abrir('perfil')"><div class="symbol">👤</div><strong>Minha conta</strong><small>Informações</small></button>
+</div>
 
-  <div class="section-title">Últimas movimentações</div>
-  <div class="card" id="ultimas">
-    <p class="muted">Nenhuma movimentação registrada.</p>
-  </div>
+<div class="section-title">Últimas movimentações</div>
+<div class="card" id="ultimas"></div>
 </section>
 
 <section id="pix" class="hidden">
-  <button class="secondary" onclick="abrir('home')">← Voltar</button>
-  <h2 class="section-title">⚡ Área Pix</h2>
-  <div class="card">
-    <p>Transferência demonstrativa</p>
-    <input id="recebedor" placeholder="Nome do recebedor">
-    <input id="valorPix" type="number" min="0.01" step="0.01" placeholder="Valor em R$">
-    <input id="chavePix" placeholder="Chave ou código demonstrativo">
-    <button class="primary" onclick="gerarPix()">Gerar simulação</button>
-    <p class="muted">Nenhuma transferência bancária real será realizada.</p>
-  </div>
-  <div id="resultadoPix"></div>
+<button class="secondary" onclick="abrir('home')">← Voltar</button>
+<h2 class="section-title">⚡ Área Pix</h2>
+<div class="card">
+<p>Transferência demonstrativa</p>
+<input id="recebedor" placeholder="Nome do recebedor">
+<input id="valorPix" type="number" min="0.01" step="0.01" placeholder="Valor em R$">
+<input id="chavePix" placeholder="Chave ou código demonstrativo">
+<button class="primary" onclick="gerarPix()">Gerar simulação</button>
+<p class="muted">Nenhuma transferência bancária real será realizada.</p>
+</div>
+<div id="resultadoPix"></div>
 </section>
 
 <section id="historico" class="hidden">
-  <button class="secondary" onclick="abrir('home')">← Voltar</button>
-  <h2 class="section-title">Extrato de movimentações</h2>
-  <div class="card" id="listaHistorico">
-    <p class="muted">Nenhuma movimentação.</p>
-  </div>
+<button class="secondary" onclick="abrir('home')">← Voltar</button>
+<h2 class="section-title">Extrato de movimentações</h2>
+<div class="card" id="listaHistorico"></div>
 </section>
 
 <section id="perfil" class="hidden">
-  <button class="secondary" onclick="abrir('home')">← Voltar</button>
-  <h2 class="section-title">Minha conta</h2>
-  <div class="card">
-    <h3>NEXTA BANK</h3>
-    <p class="muted">Conta demonstrativa pessoal</p>
-    <p class="muted">Instituição: NEXTA BANK</p>
-    <div class="tag">AMBIENTE FICTÍCIO</div>
-  </div>
+<button class="secondary" onclick="abrir('home')">← Voltar</button>
+<h2 class="section-title">Minha conta</h2>
+<div class="card">
+<h3>NEXTA BANK</h3>
+<p class="muted">Conta demonstrativa pessoal</p>
+<p class="muted">Instituição: NEXTA BANK</p>
+<div class="tag">AMBIENTE FICTÍCIO</div>
+</div>
 </section>
 
 <section id="loja" class="hidden">
-  <button class="secondary" onclick="abrir('home')">← Voltar</button>
-  <h2 class="section-title">🛍️ MEO STORE</h2>
-  <div class="card">
-    <h3>Sua loja está chegando!</h3>
-    <p class="muted">Aqui ficarão os produtos, carrinho, pedidos e acompanhamento de entrega.</p>
-  </div>
+<button class="secondary" onclick="abrir('home')">← Voltar</button>
+<h2 class="section-title">🛍️ MEO STORE</h2>
+<div class="card">
+<h3>Sua loja está chegando!</h3>
+<p class="muted">Aqui ficarão os produtos, carrinho, pedidos e acompanhamento de entrega.</p>
+</div>
 </section>
 
 <footer>
-  NEXTA BANK © 2026<br>
-  Ambiente demonstrativo. Sem operações financeiras reais.
+NEXTA BANK © 2026<br>
+Ambiente demonstrativo. Sem operações financeiras reais.
 </footer>
-
 </main>
 
 <script>
-let saldo=1000;
-let historico=[];
+const CHAVE='nexta_bank_dados_v1';
+
+function carregar(){
+  try{
+    const dados=JSON.parse(localStorage.getItem(CHAVE));
+    if(dados && typeof dados.saldo==='number' && Array.isArray(dados.historico)){
+      return dados;
+    }
+  }catch(e){}
+  return {saldo:1000,historico:[]};
+}
+
+let dados=carregar();
+let saldo=dados.saldo;
+let historico=dados.historico;
+
+function salvar(){
+  try{
+    localStorage.setItem(CHAVE,JSON.stringify({saldo,historico}));
+  }catch(e){
+    alert('Não foi possível salvar neste navegador.');
+  }
+}
 
 function moeda(v){
-  return v.toLocaleString('pt-BR',{
-    style:'currency',currency:'BRL'
-  });
+  return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function escapar(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[c]));
 }
 
 function atualizar(){
   document.getElementById('saldo').textContent=moeda(saldo);
-  let html=historico.length
+
+  const html=historico.length
     ? historico.slice(0,3).map(x=>`
       <div class="item">
-        <span>${x.nome}<br><small class="muted">${x.data}</small></span>
+        <span>${escapar(x.nome)}<br><small class="muted">${escapar(x.data)}</small></span>
         <strong>${moeda(x.valor)}</strong>
       </div>`).join('')
     : '<p class="muted">Nenhuma movimentação registrada.</p>';
+
   document.getElementById('ultimas').innerHTML=html;
   document.getElementById('listaHistorico').innerHTML=
     historico.length?historico.map(x=>`
       <div class="item">
-        <span>${x.nome}<br><small class="muted">${x.data}</small></span>
+        <span>${escapar(x.nome)}<br><small class="muted">${escapar(x.data)}</small></span>
         <strong>${moeda(x.valor)}</strong>
       </div>`).join(''):
     '<p class="muted">Nenhuma movimentação.</p>';
@@ -241,9 +170,11 @@ function atualizar(){
 
 function registrar(nome,valor){
   historico.unshift({
-    nome,valor,
+    nome,
+    valor,
     data:new Date().toLocaleString('pt-BR')
   });
+  salvar();
   atualizar();
 }
 
@@ -253,7 +184,7 @@ function abrir(id){
 }
 
 function alterarSaldo(tipo){
-  let valor=Number(prompt('Digite o valor para adicionar ou diminuir:'));
+  const valor=Number(prompt('Digite o valor:'));
   if(!Number.isFinite(valor)||valor<=0){
     alert('Digite um valor válido.');
     return;
@@ -267,16 +198,22 @@ function alterarSaldo(tipo){
 }
 
 function gerarPix(){
-  let nome=document.getElementById('recebedor').value.trim();
-  let valor=Number(document.getElementById('valorPix').value);
-  let chave=document.getElementById('chavePix').value.trim();
+  const nome=document.getElementById('recebedor').value.trim();
+  const valor=Number(document.getElementById('valorPix').value);
+  const chave=document.getElementById('chavePix').value.trim();
 
   if(!nome||!Number.isFinite(valor)||valor<=0||!chave){
     alert('Preencha todos os campos corretamente.');
     return;
   }
 
-  let codigo='NEXTA-DEMO-'+Date.now();
+  if(valor>saldo){
+    alert('Saldo demonstrativo insuficiente.');
+    return;
+  }
+
+  const codigo='NEXTA-DEMO-'+Date.now();
+
   document.getElementById('resultadoPix').innerHTML=`
     <div class="card">
       <h3>Resumo da simulação</h3>
@@ -287,18 +224,13 @@ function gerarPix(){
       <p class="muted">Valor</p>
       <h2>${moeda(valor)}</h2>
       <p class="muted">Código demonstrativo</p>
-      <p id="codigo">${codigo}</p>
+      <p>${codigo}</p>
       <div class="tag">SIMULAÇÃO · NÃO É UM PIX REAL</div>
       <button class="primary" onclick="copiarCodigo('${codigo}')">Copiar código</button>
     </div>`;
-  registrar('Simulação Pix para '+nome, -valor);
-}
 
-function escapar(s){
-  return s.replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'
-  }[c]));
+  saldo-=valor;
+  registrar('Simulação Pix para '+nome,-valor);
 }
 
 function copiarCodigo(codigo){
@@ -312,6 +244,7 @@ function copiarCodigo(codigo){
 }
 
 atualizar();
+salvar();
 </script>
 </body>
 </html>
